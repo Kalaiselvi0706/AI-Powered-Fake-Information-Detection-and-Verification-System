@@ -1,0 +1,774 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TruthLens — Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9c38b2193917bad9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pearl-white': '#FAFBFD',
+        'icy-blue': '#7BD0FF',
+        'icy-blue-soft': '#E3F3FF',
+        'lavender-accent': '#C8BFFF',
+        'lavender-soft': '#E5DEFF',
+        'light-primary': '#0041C6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D5BE3',
+        'light-on-primary-container': '#E2E5FF',
+        'light-secondary': '#5D4AC5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#9381FF',
+        'light-on-secondary-container': '#290091',
+        'light-tertiary': '#005575',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006F97',
+        'light-on-tertiary-container': '#CDEBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FD',
+        'light-on-background': '#191C1F',
+        'light-surface': '#F7F9FD',
+        'light-surface-dim': '#D8DADE',
+        'light-surface-bright': '#F7F9FD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F8',
+        'light-surface-container': '#ECEEF2',
+        'light-surface-container-high': '#E6E8EC',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1F',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3134',
+        'light-inverse-on-surface': '#EFF1F5',
+        'light-inverse-primary': '#B6C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#002780',
+        'dark-primary-container': '#2D5BE3',
+        'dark-on-primary-container': '#E2E5FF',
+        'dark-secondary': '#C8BFFF',
+        'dark-on-secondary': '#2E0A96',
+        'dark-secondary-container': '#452EAC',
+        'dark-on-secondary-container': '#B6ABFF',
+        'dark-tertiary': '#7BD0FF',
+        'dark-on-tertiary': '#00354A',
+        'dark-tertiary-container': '#006F97',
+        'dark-on-tertiary-container': '#CDEBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101417',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101417',
+        'dark-surface-dim': '#101417',
+        'dark-surface-bright': '#363A3D',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#191C1F',
+        'dark-surface-container': '#1D2023',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3134',
+        'dark-inverse-primary': '#1F51DA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .holo-canvas {
+      background:
+        radial-gradient(ellipse 80% 70% at 22% 28%, rgba(123, 208, 255, 0.55) 0%, rgba(123, 208, 255, 0) 62%),
+        radial-gradient(ellipse 65% 65% at 78% 72%, rgba(200, 191, 255, 0.52) 0%, rgba(200, 191, 255, 0) 58%),
+        radial-gradient(ellipse 50% 50% at 62% 18%, rgba(186, 226, 255, 0.65) 0%, rgba(186, 226, 255, 0) 60%),
+        linear-gradient(135deg, #F5F8FF 0%, #E3F0FF 46%, #DBE9FF 72%, #E7E1FF 100%);
+    }
+
+    .holo-ribbon-1 {
+      background: linear-gradient(120deg, rgba(123, 208, 255, 0.52) 0%, rgba(200, 191, 255, 0.45) 55%, rgba(255, 255, 255, 0.3) 100%);
+      filter: blur(48px);
+      animation: holoDrift 14s ease-in-out infinite alternate;
+    }
+
+    .holo-ribbon-2 {
+      background: linear-gradient(240deg, rgba(168, 216, 255, 0.55) 0%, rgba(190, 178, 255, 0.48) 60%, rgba(240, 246, 255, 0.25) 100%);
+      filter: blur(56px);
+      animation: holoDriftReverse 16s ease-in-out infinite alternate;
+    }
+
+    .glass-panel {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.58) 0%,
+        rgba(244, 249, 255, 0.42) 52%,
+        rgba(227, 243, 255, 0.36) 100%
+      );
+      backdrop-filter: blur(32px) saturate(160%);
+      -webkit-backdrop-filter: blur(32px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 32px 72px -16px rgba(0, 65, 198, 0.16),
+        0 14px 36px -10px rgba(93, 74, 197, 0.12),
+        inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px 0 rgba(123, 208, 255, 0.4);
+    }
+
+    .glass-backplate {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.38) 0%, rgba(195, 226, 255, 0.3) 50%, rgba(212, 202, 255, 0.32) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 24px 60px -18px rgba(93, 74, 197, 0.16);
+    }
+
+    .glass-pill {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(227, 243, 255, 0.4) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 28px -8px rgba(0, 65, 198, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .glass-ring {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(123, 208, 255, 0.14) 50%, rgba(200, 191, 255, 0.22) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
+      box-shadow:
+        0 20px 48px -12px rgba(0, 65, 198, 0.14),
+        inset 0 2px 4px 0 rgba(255, 255, 255, 0.88),
+        inset 0 -2px 6px 0 rgba(123, 208, 255, 0.28);
+    }
+
+    .lens-blend {
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0.8) 60%, rgba(0, 0, 0, 0) 76%);
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0.8) 60%, rgba(0, 0, 0, 0) 76%);
+    }
+
+    .iridescent-sheen {
+      background: linear-gradient(
+        125deg,
+        rgba(123, 208, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.12) 36%,
+        rgba(200, 191, 255, 0.3) 68%,
+        rgba(123, 208, 255, 0.22) 100%
+      );
+      background-size: 200% 200%;
+      animation: holoShimmer 10s ease-in-out infinite;
+    }
+
+    .input-glass {
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+      transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .input-glass:focus {
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 0 0 4px rgba(123, 208, 255, 0.3), 0 8px 20px -6px rgba(0, 65, 198, 0.14);
+    }
+
+    .btn-holo {
+      background: linear-gradient(135deg, #0041C6 0%, #2D5BE3 50%, #5D4AC5 100%);
+      background-size: 170% 170%;
+      box-shadow: 0 16px 34px -8px rgba(0, 65, 198, 0.4), inset 0 1.5px 0 0 rgba(255, 255, 255, 0.42);
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1), background-position 320ms ease;
+    }
+
+    .btn-holo:hover {
+      background-position: 100% 50%;
+      box-shadow: 0 20px 40px -8px rgba(93, 74, 197, 0.46), inset 0 1.5px 0 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .brand-holo-text {
+      background: linear-gradient(135deg, #0D1B3E 0%, #0041C6 38%, #4F8CFF 68%, #5D4AC5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 16px rgba(123, 208, 255, 0.55)) drop-shadow(0 1px 1px rgba(255, 255, 255, 0.85));
+    }
+
+    .float-slow {
+      animation: floatSlow 8s ease-in-out infinite;
+    }
+
+    .float-reverse {
+      animation: floatReverse 10s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(12px) rotate(-2deg); }
+    }
+
+    @keyframes holoShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes holoDrift {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(32px, -22px) scale(1.08); }
+    }
+
+    @keyframes holoDriftReverse {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(-28px, 24px) scale(1.07); }
+    }
+
+    .auth-view {
+      transition: opacity 280ms cubic-bezier(0.2, 0, 0, 1), transform 280ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .auth-view.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+
+    .auth-view.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      position: relative;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .auth-view, .float-slow, .float-reverse, .holo-ribbon-1, .holo-ribbon-2, .iridescent-sheen, .btn-holo, .input-glass {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="holo-canvas text-light-on-surface font-body antialiased selection:bg-icy-blue-soft selection:text-light-primary">
+
+  <main class="relative min-h-screen w-full overflow-hidden holo-canvas grid grid-cols-1 lg:grid-cols-[55fr_45fr]">
+    <!-- Luminous Holographic Light Ribbons Passing Behind Both Sections -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-24 -left-16 w-[560px] h-[560px] rounded-full holo-ribbon-1"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-1/3 right-12 w-[520px] h-[520px] rounded-full holo-ribbon-2"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute -bottom-28 left-1/3 w-[540px] h-[540px] rounded-full holo-ribbon-1"></div>
+
+    <!-- LEFT SECTION (55% width): 3D Holographic Glass Lens & Overlapping Rings -->
+    <section aria-label="TruthLens Optical Stage" class="relative z-10 hidden lg:flex flex-col justify-between p-gutter-xl xl:p-section">
+      <!-- Top Cohesive Brand Identity -->
+      <div class="relative z-10 flex items-start">
+        <div class="inline-flex items-center gap-gutter-lg">
+          <div class="inline-flex items-center justify-center w-20 h-20 rounded-xl glass-pill shrink-0">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" stroke="#0041C6" stroke-width="1.6"></circle>
+              <circle cx="12" cy="12" r="4.25" stroke="#5D4AC5" stroke-width="1.6"></circle>
+              <circle cx="14.2" cy="9.8" r="1.25" fill="#7BD0FF"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="display-lg" class="font-headline font-bold text-[68px] xl:text-[82px] brand-holo-text tracking-tight leading-none">TruthLens</span>
+            <p data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface-variant tracking-normal mt-2">See Beyond the Information.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Centerpiece: Large 3D Holographic Glass Lens + Overlapping Transparent Glass Rings -->
+      <div class="relative my-auto flex items-center justify-center py-gutter-md">
+        <!-- Outer overlapping transparent glass ring -->
+        <div aria-hidden="true" class="pointer-events-none absolute w-[480px] h-[480px] xl:w-[540px] xl:h-[540px] rounded-full glass-ring float-slow opacity-75"></div>
+        <!-- Offset silver-lavender glass ring -->
+        <div aria-hidden="true" class="pointer-events-none absolute -translate-x-10 translate-y-6 w-[390px] h-[390px] xl:w-[440px] xl:h-[440px] rounded-full glass-ring float-reverse opacity-70"></div>
+        <!-- Floating translucent prism ring -->
+        <div aria-hidden="true" class="pointer-events-none absolute right-10 top-6 w-28 h-28 rounded-full glass-ring float-slow opacity-90"></div>
+
+        <!-- Luminous 3D Holographic Glass Verification Lens Illustration -->
+        <div class="relative z-10 w-[460px] h-[460px] xl:w-[540px] xl:h-[540px] flex items-center justify-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4bDokmdita8Y6LyAsuXWha25T3lVt3cB-RULCg-027-a9I--NG5S80Q9yk6ZNNQMajiqsaEMdVWXG_Bh9KSf4xTMY6WHBIkdzcSVpCx6E_G6D5HL_XZiG9L8CZ36AkMsXfO3-svx-xA3Ric39XwLzHbVTBVPACAqNVWjxtLO4E4eyeeQ08m0xWokuLRbJO8MmVDRb8IFCIr0zDAHBN6MYpbPXQQDoy0Q9nSXD5XJgGsqRB1Fj5ZqflCS62ih1svWtD8xUWwU" alt="3D holographic glass magnifying lens scanning a floating digital news article with social media panels, a verification shield, and Verified, Likely Fake, and Unverified indicators" class="w-full h-full object-contain lens-blend drop-shadow-2xl" data-stitch-original-src="663de7ad50fc1996===../../images/truthlens_verification_lens.jpg">
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT SECTION (45% width): Prominent Frosted-Glass Authentication Panel -->
+    <section class="relative z-10 flex flex-col items-center justify-center px-page-margin py-gutter-xl lg:px-gutter-xl xl:px-section">
+      <!-- Mobile Brand & Compact 3D Lens Visual -->
+      <div class="flex lg:hidden flex-col items-center gap-gutter-md mb-gutter-lg w-full max-w-lg text-center">
+        <div class="inline-flex items-center gap-gutter-md">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-xl glass-pill shrink-0">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" stroke="#0041C6" stroke-width="1.6"></circle>
+              <circle cx="12" cy="12" r="4.25" stroke="#5D4AC5" stroke-width="1.6"></circle>
+              <circle cx="14.2" cy="9.8" r="1.2" fill="#7BD0FF"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col text-left">
+            <span data-design-text-token="display-lg" class="font-headline font-bold text-[46px] brand-holo-text tracking-tight leading-none">TruthLens</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1.5">See Beyond the Information.</p>
+          </div>
+        </div>
+        <div class="relative w-56 h-44 flex items-center justify-center">
+          <div aria-hidden="true" class="pointer-events-none absolute w-40 h-40 rounded-full glass-ring opacity-75"></div>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4bDokmdita8Y6LyAsuXWha25T3lVt3cB-RULCg-027-a9I--NG5S80Q9yk6ZNNQMajiqsaEMdVWXG_Bh9KSf4xTMY6WHBIkdzcSVpCx6E_G6D5HL_XZiG9L8CZ36AkMsXfO3-svx-xA3Ric39XwLzHbVTBVPACAqNVWjxtLO4E4eyeeQ08m0xWokuLRbJO8MmVDRb8IFCIr0zDAHBN6MYpbPXQQDoy0Q9nSXD5XJgGsqRB1Fj5ZqflCS62ih1svWtD8xUWwU" alt="3D holographic glass magnifying lens verifying a digital news article" class="relative z-10 w-44 h-44 object-contain lens-blend" data-stitch-original-src="663de7ad50fc1996===../../images/truthlens_verification_lens.jpg">
+        </div>
+      </div>
+
+      <!-- Layered Frosted-Glass Container Stack -->
+      <div class="relative w-full max-w-lg">
+        <!-- Offset translucent glass backplate for unmistakable layered glass depth -->
+        <div aria-hidden="true" class="pointer-events-none absolute -inset-3 rounded-xl glass-backplate"></div>
+
+        <!-- Primary Frosted Glass Authentication Panel -->
+        <div class="relative w-full rounded-xl glass-panel p-gutter-lg sm:p-gutter-xl lg:p-section overflow-hidden">
+          <div aria-hidden="true" class="pointer-events-none absolute inset-0 iridescent-sheen opacity-75"></div>
+
+          <div class="relative z-10">
+            <!-- LOGIN VIEW (Default Active) -->
+            <div id="login-view" class="auth-view is-visible">
+              <header class="flex flex-col gap-gutter-sm mb-gutter-xl">
+                <div class="hidden lg:flex items-center gap-gutter-sm mb-gutter-xs">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-full glass-pill">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="8.5" stroke="#0041C6" stroke-width="1.6"></circle>
+                      <circle cx="12" cy="12" r="4.25" stroke="#5D4AC5" stroke-width="1.6"></circle>
+                      <circle cx="14.2" cy="9.8" r="1.2" fill="#7BD0FF"></circle>
+                    </svg>
+                  </span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">TruthLens</span>
+                </div>
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Welcome Back</h1>
+                <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-md lg:text-body-lg text-light-on-surface-variant text-pretty">Your journey to discovering the truth starts here.</p>
+              </header>
+
+              <form id="login-form" class="flex flex-col gap-gutter-lg" novalidate>
+                <!-- Email Address Input -->
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none z-10" aria-hidden="true">mail</span>
+                    <input id="login-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@company.com" aria-describedby="login-email-error" class="input-glass w-full pl-11 pr-gutter-md py-3.5 rounded-md border border-light-surface-container-lowest/90 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/75 focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+                  </div>
+                  <span id="login-email-error" role="alert" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-error"></span>
+                </label>
+
+                <!-- Password Input with Show/Hide Option -->
+                <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+                  <label for="login-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</label>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none z-10" aria-hidden="true">lock</span>
+                    <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="login-password-error" class="input-glass w-full pl-11 pr-12 py-3.5 rounded-md border border-light-surface-container-lowest/90 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/75 focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-toggle-password="login-password" aria-label="Show password" class="absolute right-2.5 z-10 inline-flex items-center justify-center p-gutter-xs rounded-full text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest/70 hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    </button>
+                  </div>
+                  <span id="login-password-error" role="alert" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-error"></span>
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <label data-component-id="checkbox-standard" data-component-type="checkbox" data-component-variant="standard" class="inline-flex items-center gap-gutter-sm cursor-pointer select-none">
+                    <input id="remember-me" type="checkbox" name="remember" value="true" class="w-4 h-4 rounded-sm border-light-outline-variant bg-light-surface-container-lowest/80 text-light-primary transition-colors duration-state-change focus:ring-2 focus:ring-light-primary/25 focus:ring-offset-0">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Remember me</span>
+                  </label>
+
+                  <a href="#forgot-password" id="forgot-password-link" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:text-light-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:underline">Forgot password?</a>
+                </div>
+
+                <!-- Validation / Status Feedback Banner -->
+                <div id="login-status" role="status" aria-live="polite" class="hidden rounded-md px-gutter-md py-3 bg-icy-blue-soft/80 border border-icy-blue/60 text-light-on-surface">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm"></p>
+                </div>
+
+                <!-- Primary Sign In Button -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="btn-holo w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-4 rounded-md text-light-on-primary hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In</span>
+                </button>
+              </form>
+
+              <!-- Switch to Registration Link -->
+              <footer class="mt-gutter-xl pt-gutter-lg border-t border-light-surface-container-lowest/70 text-center">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Don&#39;t have an account?
+                  <button type="button" id="switch-to-register" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change ml-1 focus-visible:outline-none focus-visible:underline">Create Account</button>
+                </p>
+              </footer>
+            </div>
+
+            <!-- REGISTRATION VIEW (Smoothly transitioned when toggled) -->
+            <div id="register-view" class="auth-view is-hidden" aria-hidden="true">
+              <header class="flex flex-col gap-gutter-sm mb-gutter-lg">
+                <div class="hidden lg:flex items-center gap-gutter-sm mb-gutter-xs">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-full glass-pill">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="8.5" stroke="#0041C6" stroke-width="1.6"></circle>
+                      <circle cx="12" cy="12" r="4.25" stroke="#5D4AC5" stroke-width="1.6"></circle>
+                      <circle cx="14.2" cy="9.8" r="1.2" fill="#7BD0FF"></circle>
+                    </svg>
+                  </span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">TruthLens</span>
+                </div>
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Create Your Account</h1>
+                <p data-component-id="typography-body-register" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-md lg:text-body-lg text-light-on-surface-variant text-pretty">Join TruthLens and make information verification easier.</p>
+              </header>
+
+              <form id="register-form" class="flex flex-col gap-gutter-md" novalidate>
+                <!-- Full Name Input -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Full name</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none z-10" aria-hidden="true">person</span>
+                    <input id="register-name" name="fullName" type="text" autocomplete="name" placeholder="Elena Vance" aria-describedby="register-name-error" class="input-glass w-full pl-11 pr-gutter-md py-3.5 rounded-md border border-light-surface-container-lowest/90 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/75 focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+                  </div>
+                  <span id="register-name-error" role="alert" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-error"></span>
+                </label>
+
+                <!-- Email Address Input -->
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none z-10" aria-hidden="true">mail</span>
+                    <input id="register-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@company.com" aria-describedby="register-email-error" class="input-glass w-full pl-11 pr-gutter-md py-3.5 rounded-md border border-light-surface-container-lowest/90 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/75 focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+                  </div>
+                  <span id="register-email-error" role="alert" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-error"></span>
+                </label>
+
+                <!-- Password Input -->
+                <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+                  <label for="register-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</label>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none z-10" aria-hidden="true">lock</span>
+                    <input id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Create a password" aria-describedby="register-password-error" class="input-glass w-full pl-11 pr-12 py-3.5 rounded-md border border-light-surface-container-lowest/90 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/75 focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-toggle-password="register-password" aria-label="Show password" class="absolute right-2.5 z-10 inline-flex items-center justify-center p-gutter-xs rounded-full text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest/70 hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    </button>
+                  </div>
+                  <span id="register-password-error" role="alert" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-error"></span>
+                </div>
+
+                <!-- Confirm Password Input -->
+                <div data-component-id="input-field-confirm-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+                  <label for="register-confirm-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Confirm password</label>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none z-10" aria-hidden="true">verified_user</span>
+                    <input id="register-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password" aria-describedby="register-confirm-password-error" class="input-glass w-full pl-11 pr-12 py-3.5 rounded-md border border-light-surface-container-lowest/90 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/75 focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <button type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-toggle-password="register-confirm-password" aria-label="Show password" class="absolute right-2.5 z-10 inline-flex items-center justify-center p-gutter-xs rounded-full text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest/70 hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                    </button>
+                  </div>
+                  <span id="register-confirm-password-error" role="alert" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-error"></span>
+                </div>
+
+                <!-- Status Feedback Banner -->
+                <div id="register-status" role="status" aria-live="polite" class="hidden rounded-md px-gutter-md py-3 bg-icy-blue-soft/80 border border-icy-blue/60 text-light-on-surface">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm"></p>
+                </div>
+
+                <!-- Create Account Button -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="btn-holo w-full mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-4 rounded-md text-light-on-primary hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Account</span>
+                </button>
+              </form>
+
+              <!-- Switch to Login Link -->
+              <footer class="mt-gutter-lg pt-gutter-md border-t border-light-surface-container-lowest/70 text-center">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Already have an account?
+                  <button type="button" id="switch-to-login" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change ml-1 focus-visible:outline-none focus-visible:underline">Sign In</button>
+                </p>
+              </footer>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var loginView = document.getElementById('login-view');
+      var registerView = document.getElementById('register-view');
+      var toRegisterBtn = document.getElementById('switch-to-register');
+      var toLoginBtn = document.getElementById('switch-to-login');
+
+      function switchView(showEl, hideEl) {
+        hideEl.classList.remove('is-visible');
+        hideEl.classList.add('is-hidden');
+        hideEl.setAttribute('aria-hidden', 'true');
+
+        showEl.classList.remove('is-hidden');
+        showEl.classList.add('is-visible');
+        showEl.setAttribute('aria-hidden', 'false');
+      }
+
+      if (toRegisterBtn) {
+        toRegisterBtn.addEventListener('click', function () {
+          switchView(registerView, loginView);
+        });
+      }
+
+      if (toLoginBtn) {
+        toLoginBtn.addEventListener('click', function () {
+          switchView(loginView, registerView);
+        });
+      }
+
+      // Password visibility toggles
+      var toggleButtons = document.querySelectorAll('[data-toggle-password]');
+      toggleButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-toggle-password');
+          var input = document.getElementById(targetId);
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (!input || !icon) return;
+          var isHidden = input.getAttribute('type') === 'password';
+          input.setAttribute('type', isHidden ? 'text' : 'password');
+          icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+          btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        });
+      });
+
+      function setFieldError(inputEl, errorEl, message) {
+        if (!inputEl || !errorEl) return;
+        if (message) {
+          inputEl.setAttribute('aria-invalid', 'true');
+          inputEl.classList.add('border-light-error', 'bg-light-error-container/20');
+          inputEl.classList.remove('border-light-outline-variant');
+          errorEl.textContent = message;
+          errorEl.classList.remove('hidden');
+        } else {
+          inputEl.removeAttribute('aria-invalid');
+          inputEl.classList.remove('border-light-error', 'bg-light-error-container/20');
+          inputEl.classList.add('border-light-outline-variant');
+          errorEl.textContent = '';
+          errorEl.classList.add('hidden');
+        }
+      }
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+      }
+
+      // Login form validation
+      var loginForm = document.getElementById('login-form');
+      var loginEmail = document.getElementById('login-email');
+      var loginPassword = document.getElementById('login-password');
+      var loginEmailError = document.getElementById('login-email-error');
+      var loginPasswordError = document.getElementById('login-password-error');
+      var loginStatus = document.getElementById('login-status');
+
+      if (loginEmail) {
+        loginEmail.addEventListener('input', function () {
+          setFieldError(loginEmail, loginEmailError, '');
+        });
+      }
+      if (loginPassword) {
+        loginPassword.addEventListener('input', function () {
+          setFieldError(loginPassword, loginPasswordError, '');
+        });
+      }
+
+      if (loginForm) {
+        loginForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var valid = true;
+
+          if (!loginEmail.value.trim()) {
+            setFieldError(loginEmail, loginEmailError, 'Email address is required.');
+            valid = false;
+          } else if (!isValidEmail(loginEmail.value)) {
+            setFieldError(loginEmail, loginEmailError, 'Please enter a valid email address.');
+            valid = false;
+          } else {
+            setFieldError(loginEmail, loginEmailError, '');
+          }
+
+          if (!loginPassword.value) {
+            setFieldError(loginPassword, loginPasswordError, 'Password is required.');
+            valid = false;
+          } else {
+            setFieldError(loginPassword, loginPasswordError, '');
+          }
+
+          if (valid && loginStatus) {
+            loginStatus.classList.remove('hidden');
+            loginStatus.querySelector('p').textContent = 'Credentials verified. Signing you in to TruthLens...';
+          } else if (loginStatus) {
+            loginStatus.classList.add('hidden');
+          }
+        });
+      }
+
+      // Forgot password gentle feedback
+      var forgotLink = document.getElementById('forgot-password-link');
+      if (forgotLink && loginStatus) {
+        forgotLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          loginStatus.classList.remove('hidden');
+          loginStatus.querySelector('p').textContent = 'Enter your email above to receive a password reset link.';
+        });
+      }
+
+      // Registration form validation
+      var registerForm = document.getElementById('register-form');
+      var regName = document.getElementById('register-name');
+      var regEmail = document.getElementById('register-email');
+      var regPass = document.getElementById('register-password');
+      var regConfirm = document.getElementById('register-confirm-password');
+      var regNameErr = document.getElementById('register-name-error');
+      var regEmailErr = document.getElementById('register-email-error');
+      var regPassErr = document.getElementById('register-password-error');
+      var regConfirmErr = document.getElementById('register-confirm-password-error');
+      var regStatus = document.getElementById('register-status');
+
+      [
+        [regName, regNameErr],
+        [regEmail, regEmailErr],
+        [regPass, regPassErr],
+        [regConfirm, regConfirmErr]
+      ].forEach(function (pair) {
+        if (pair[0]) {
+          pair[0].addEventListener('input', function () {
+            setFieldError(pair[0], pair[1], '');
+          });
+        }
+      });
+
+      if (registerForm) {
+        registerForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var valid = true;
+
+          if (!regName.value.trim()) {
+            setFieldError(regName, regNameErr, 'Full name is required.');
+            valid = false;
+          } else {
+            setFieldError(regName, regNameErr, '');
+          }
+
+          if (!regEmail.value.trim()) {
+            setFieldError(regEmail, regEmailErr, 'Email address is required.');
+            valid = false;
+          } else if (!isValidEmail(regEmail.value)) {
+            setFieldError(regEmail, regEmailErr, 'Please enter a valid email address.');
+            valid = false;
+          } else {
+            setFieldError(regEmail, regEmailErr, '');
+          }
+
+          if (!regPass.value || regPass.value.length < 8) {
+            setFieldError(regPass, regPassErr, 'Password must be at least 8 characters.');
+            valid = false;
+          } else {
+            setFieldError(regPass, regPassErr, '');
+          }
+
+          if (regConfirm.value !== regPass.value || !regConfirm.value) {
+            setFieldError(regConfirm, regConfirmErr, 'Passwords do not match.');
+            valid = false;
+          } else {
+            setFieldError(regConfirm, regConfirmErr, '');
+          }
+
+          if (valid && regStatus) {
+            regStatus.classList.remove('hidden');
+            regStatus.querySelector('p').textContent = 'Account ready. Welcome to TruthLens.';
+          } else if (regStatus) {
+            regStatus.classList.add('hidden');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

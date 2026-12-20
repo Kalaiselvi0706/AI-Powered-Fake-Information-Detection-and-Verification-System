@@ -1,0 +1,6 @@
+{
+  "name": "TruthLens",
+  "description": "AI-powered information and claim verification platform with evidence analysis, history tracking, and trusted sources.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

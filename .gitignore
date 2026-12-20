@@ -1,0 +1,14 @@
+node_modules/
+dist/
+backend/venv/
+**/venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+backend/__pycache__/
+backend/truthlens.db
+.truthlens-store.json

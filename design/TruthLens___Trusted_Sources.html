@@ -1,0 +1,604 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TruthLens — Trusted Sources</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9c38b2193917bad9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pearl-white': '#FAFBFD',
+        'icy-blue': '#7BD0FF',
+        'icy-blue-soft': '#E3F3FF',
+        'lavender-accent': '#C8BFFF',
+        'lavender-soft': '#E5DEFF',
+        'light-primary': '#0041C6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D5BE3',
+        'light-on-primary-container': '#E2E5FF',
+        'light-secondary': '#5D4AC5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#9381FF',
+        'light-on-secondary-container': '#290091',
+        'light-tertiary': '#005575',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006F97',
+        'light-on-tertiary-container': '#CDEBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FD',
+        'light-on-background': '#191C1F',
+        'light-surface': '#F7F9FD',
+        'light-surface-dim': '#D8DADE',
+        'light-surface-bright': '#F7F9FD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F8',
+        'light-surface-container': '#ECEEF2',
+        'light-surface-container-high': '#E6E8EC',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1F',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3134',
+        'light-inverse-on-surface': '#EFF1F5',
+        'light-inverse-primary': '#B6C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#002780',
+        'dark-primary-container': '#2D5BE3',
+        'dark-on-primary-container': '#E2E5FF',
+        'dark-secondary': '#C8BFFF',
+        'dark-on-secondary': '#2E0A96',
+        'dark-secondary-container': '#452EAC',
+        'dark-on-secondary-container': '#B6ABFF',
+        'dark-tertiary': '#7BD0FF',
+        'dark-on-tertiary': '#00354A',
+        'dark-tertiary-container': '#006F97',
+        'dark-on-tertiary-container': '#CDEBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101417',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101417',
+        'dark-surface-dim': '#101417',
+        'dark-surface-bright': '#363A3D',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#191C1F',
+        'dark-surface-container': '#1D2023',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3134',
+        'dark-inverse-primary': '#1F51DA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .holo-canvas {
+      background:
+        radial-gradient(ellipse 80% 70% at 18% 20%, rgba(123, 208, 255, 0.52) 0%, rgba(123, 208, 255, 0) 60%),
+        radial-gradient(ellipse 65% 65% at 84% 76%, rgba(200, 191, 255, 0.48) 0%, rgba(200, 191, 255, 0) 58%),
+        radial-gradient(ellipse 50% 50% at 62% 12%, rgba(186, 226, 255, 0.62) 0%, rgba(186, 226, 255, 0) 58%),
+        linear-gradient(135deg, #F5F8FF 0%, #E3F0FF 46%, #DBE9FF 72%, #E7E1FF 100%);
+    }
+
+    .holo-ribbon-1 {
+      background: linear-gradient(120deg, rgba(123, 208, 255, 0.48) 0%, rgba(200, 191, 255, 0.42) 55%, rgba(255, 255, 255, 0.28) 100%);
+      filter: blur(52px);
+      animation: holoDrift 14s ease-in-out infinite alternate;
+    }
+
+    .holo-ribbon-2 {
+      background: linear-gradient(240deg, rgba(168, 216, 255, 0.5) 0%, rgba(190, 178, 255, 0.44) 60%, rgba(240, 246, 255, 0.24) 100%);
+      filter: blur(56px);
+      animation: holoDriftReverse 16s ease-in-out infinite alternate;
+    }
+
+    .glass-nav {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.68) 0%,
+        rgba(242, 248, 255, 0.54) 100%
+      );
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 32px -12px rgba(0, 65, 198, 0.1), inset 0 -1px 0 0 rgba(123, 208, 255, 0.28);
+    }
+
+    .glass-panel {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(244, 249, 255, 0.46) 52%,
+        rgba(227, 243, 255, 0.4) 100%
+      );
+      backdrop-filter: blur(32px) saturate(160%);
+      -webkit-backdrop-filter: blur(32px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow:
+        0 28px 64px -16px rgba(0, 65, 198, 0.14),
+        0 12px 32px -10px rgba(93, 74, 197, 0.1),
+        inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px 0 rgba(123, 208, 255, 0.38);
+    }
+
+    .glass-card {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(244, 249, 255, 0.44) 100%
+      );
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 16px 36px -14px rgba(0, 65, 198, 0.11),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1), border-color 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.98);
+      box-shadow:
+        0 24px 48px -14px rgba(0, 65, 198, 0.16),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.98);
+    }
+
+    .glass-pill {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.66) 0%, rgba(227, 243, 255, 0.42) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 28px -8px rgba(0, 65, 198, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .input-glass {
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.88);
+      transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .input-glass:focus {
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 0 0 4px rgba(123, 208, 255, 0.3), 0 8px 20px -6px rgba(0, 65, 198, 0.14);
+    }
+
+    .brand-holo-text {
+      background: linear-gradient(135deg, #0D1B3E 0%, #0041C6 42%, #4F8CFF 74%, #5D4AC5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(123, 208, 255, 0.45));
+    }
+
+    @keyframes holoDrift {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(32px, -22px) scale(1.08); }
+    }
+
+    @keyframes holoDriftReverse {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(-28px, 24px) scale(1.07); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .holo-ribbon-1, .holo-ribbon-2, .glass-card, .input-glass {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="holo-canvas text-light-on-surface font-body antialiased selection:bg-icy-blue-soft selection:text-light-primary">
+
+  <div class="relative min-h-screen w-full overflow-x-hidden holo-canvas flex flex-col">
+    <!-- Luminous Holographic Light Ribbons -->
+    <div aria-hidden="true" class="pointer-events-none fixed -top-24 -left-20 w-[520px] h-[520px] rounded-full holo-ribbon-1"></div>
+    <div aria-hidden="true" class="pointer-events-none fixed top-1/3 -right-16 w-[500px] h-[500px] rounded-full holo-ribbon-2"></div>
+    <div aria-hidden="true" class="pointer-events-none fixed -bottom-28 left-1/3 w-[520px] h-[520px] rounded-full holo-ribbon-1"></div>
+
+    <!-- TOP NAVIGATION BAR (Matches Dashboard, Verify Information, Verification Result, History Shell) -->
+    <header class="sticky top-0 z-30 glass-nav">
+      <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Brand Mark & Name -->
+        <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg glass-pill shrink-0">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" stroke="#0041C6" stroke-width="1.6"></circle>
+              <circle cx="12" cy="12" r="4.25" stroke="#5D4AC5" stroke-width="1.6"></circle>
+              <circle cx="14.2" cy="9.8" r="1.25" fill="#7BD0FF"></circle>
+            </svg>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md brand-holo-text tracking-tight">TruthLens</span>
+        </a>
+
+        <!-- Desktop Primary Navigation -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xs p-1.5 rounded-full glass-pill">
+          <a href="../dashboard/Dashboard.html" data-design-text-token="label-lg" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest/50 font-label text-label-lg transition-colors duration-state-change">Dashboard</a>
+          <a href="../verify-information/VerifyInformation.html" data-design-text-token="label-lg" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest/50 font-label text-label-lg transition-colors duration-state-change">Verify Information</a>
+          <a href="../history/History.html" data-design-text-token="label-lg" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest/50 font-label text-label-lg transition-colors duration-state-change">History</a>
+          <a href="#trusted-sources-page" aria-current="page" data-design-text-token="label-lg" class="px-gutter-md py-2 rounded-full bg-light-surface-container-lowest/90 text-light-primary font-label text-label-lg shadow-sm transition-colors duration-state-change">Trusted Sources</a>
+        </nav>
+
+        <!-- Right Controls: Notifications & Profile -->
+        <div class="flex items-center gap-gutter-sm">
+          <button id="notifications-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full glass-pill text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-light-primary"></span>
+          </button>
+
+          <button id="profile-btn" type="button" aria-label="User profile" class="inline-flex items-center gap-gutter-sm pl-1.5 pr-3 py-1.5 rounded-full glass-pill hover:bg-light-surface-container-lowest/80 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">EV</span>
+            <span data-design-text-token="label-lg" class="hidden sm:inline font-label text-label-lg text-light-on-surface">Elena Vance</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Bar -->
+      <nav aria-label="Mobile Primary" class="flex md:hidden flex-wrap items-center gap-gutter-xs px-page-margin pb-3">
+        <a href="../dashboard/Dashboard.html" data-design-text-token="label-md" class="shrink-0 px-3 py-1.5 rounded-full text-light-on-surface-variant font-label text-label-md">Dashboard</a>
+        <a href="../verify-information/VerifyInformation.html" data-design-text-token="label-md" class="shrink-0 px-3 py-1.5 rounded-full text-light-on-surface-variant font-label text-label-md">Verify Information</a>
+        <a href="../history/History.html" data-design-text-token="label-md" class="shrink-0 px-3 py-1.5 rounded-full text-light-on-surface-variant font-label text-label-md">History</a>
+        <a href="#trusted-sources-page" aria-current="page" data-design-text-token="label-md" class="shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-lowest/90 text-light-primary font-label text-label-md">Trusted Sources</a>
+      </nav>
+    </header>
+
+    <!-- MAIN TRUSTED SOURCES CONTENT -->
+    <main id="trusted-sources-page" class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-gutter-xl lg:py-section flex flex-col gap-gutter-xl">
+
+      <!-- PAGE HEADING -->
+      <section aria-labelledby="sources-heading" class="flex flex-col gap-gutter-xs">
+        <h1 id="sources-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Trusted Sources</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-md lg:text-body-lg text-light-on-surface-variant text-pretty max-w-prose">Explore reliable sources to verify information and discover the facts.</p>
+      </section>
+
+      <!-- SEARCH & CATEGORY FILTERS -->
+      <section aria-label="Search and filter trusted sources" class="glass-panel rounded-xl p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="relative w-full">
+          <label for="sources-search" class="sr-only">Search trusted websites or fact-checking sources</label>
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" aria-hidden="true">search</span>
+          <input id="sources-search" type="search" placeholder="Search trusted websites or fact-checking sources..." class="input-glass w-full pl-11 pr-gutter-md py-3 rounded-md border border-light-surface-container-lowest/90 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/75 focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+        </div>
+
+        <div role="group" aria-label="Source categories" class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" data-category-btn="all" aria-pressed="true" class="px-gutter-md py-2 rounded-full bg-light-surface-container-lowest/95 text-light-primary font-label text-label-md shadow-sm transition-colors duration-state-change">All Sources</button>
+          <button type="button" data-category-btn="fact-checking" aria-pressed="false" class="px-gutter-md py-2 rounded-full glass-pill text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">Fact Checking</button>
+          <button type="button" data-category-btn="news" aria-pressed="false" class="px-gutter-md py-2 rounded-full glass-pill text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">News Organizations</button>
+          <button type="button" data-category-btn="government" aria-pressed="false" class="px-gutter-md py-2 rounded-full glass-pill text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">Government Sources</button>
+          <button type="button" data-category-btn="science" aria-pressed="false" class="px-gutter-md py-2 rounded-full glass-pill text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">Research &amp; Science</button>
+        </div>
+      </section>
+
+      <!-- FEATURED FACT-CHECKING & REFERENCE SOURCES -->
+      <section aria-labelledby="featured-sources-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="featured-sources-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Featured Fact-Checking Sources</h2>
+
+        <div id="sources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- 1. Google Fact Check Explorer -->
+          <article data-source-card data-category="fact-checking" class="glass-card rounded-xl p-gutter-lg h-full flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-icy-blue-soft text-light-primary font-headline text-title-lg shrink-0">G</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Google Fact Check Explorer</h3>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="self-start inline-flex items-center px-2.5 py-1 rounded-full bg-icy-blue-soft/90 text-light-primary font-label text-label-sm">Fact Checking</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Searchable index of fact-checked claims published by independent fact-checking organizations worldwide.</p>
+            </div>
+            <a href="https://toolbox.google.com/factcheck/explorer" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md glass-pill text-light-primary hover:bg-light-surface-container-lowest/95 font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-lg">Visit Website</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </article>
+
+          <!-- 2. Snopes -->
+          <article data-source-card data-category="fact-checking" class="glass-card rounded-xl p-gutter-lg h-full flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-lavender-soft text-light-secondary font-headline text-title-lg shrink-0">S</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Snopes</h3>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="self-start inline-flex items-center px-2.5 py-1 rounded-full bg-icy-blue-soft/90 text-light-primary font-label text-label-sm">Fact Checking</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Long-running reference site investigating viral rumors, urban legends, manipulated media, and public claims.</p>
+            </div>
+            <a href="https://www.snopes.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md glass-pill text-light-primary hover:bg-light-surface-container-lowest/95 font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-lg">Visit Website</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </article>
+
+          <!-- 3. FactCheck.org -->
+          <article data-source-card data-category="fact-checking" class="glass-card rounded-xl p-gutter-lg h-full flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-icy-blue-soft text-light-primary font-headline text-title-lg shrink-0">FC</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">FactCheck.org</h3>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="self-start inline-flex items-center px-2.5 py-1 rounded-full bg-icy-blue-soft/90 text-light-primary font-label text-label-sm">Fact Checking</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Nonpartisan, nonprofit project of the Annenberg Public Policy Center reviewing public policy and scientific claims.</p>
+            </div>
+            <a href="https://www.factcheck.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md glass-pill text-light-primary hover:bg-light-surface-container-lowest/95 font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-lg">Visit Website</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </article>
+
+          <!-- 4. BOOM Live -->
+          <article data-source-card data-category="fact-checking" class="glass-card rounded-xl p-gutter-lg h-full flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-lavender-soft text-light-secondary font-headline text-title-lg shrink-0">BL</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">BOOM Live</h3>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="self-start inline-flex items-center px-2.5 py-1 rounded-full bg-icy-blue-soft/90 text-light-primary font-label text-label-sm">Fact Checking</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Independent digital journalism initiative verifying viral social media claims, images, and videos across South Asia.</p>
+            </div>
+            <a href="https://www.boomlive.in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md glass-pill text-light-primary hover:bg-light-surface-container-lowest/95 font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-lg">Visit Website</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </article>
+
+          <!-- 5. Alt News -->
+          <article data-source-card data-category="fact-checking" class="glass-card rounded-xl p-gutter-lg h-full flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-icy-blue-soft text-light-primary font-headline text-title-lg shrink-0">AN</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Alt News</h3>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="self-start inline-flex items-center px-2.5 py-1 rounded-full bg-icy-blue-soft/90 text-light-primary font-label text-label-sm">Fact Checking</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Non-profit fact-checking organization debunking misinformation, doctored visuals, and misleading narratives.</p>
+            </div>
+            <a href="https://www.altnews.in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md glass-pill text-light-primary hover:bg-light-surface-container-lowest/95 font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-lg">Visit Website</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </article>
+
+          <!-- 6. Reuters Fact Check -->
+          <article data-source-card data-category="news" class="glass-card rounded-xl p-gutter-lg h-full flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-lavender-soft text-light-secondary font-headline text-title-lg shrink-0">R</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Reuters Fact Check</h3>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="self-start inline-flex items-center px-2.5 py-1 rounded-full bg-lavender-soft text-light-secondary font-label text-label-sm">News Organizations</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Dedicated verification desk examining viral global news claims, altered imagery, and manipulated video.</p>
+            </div>
+            <a href="https://www.reuters.com/fact-check" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md glass-pill text-light-primary hover:bg-light-surface-container-lowest/95 font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-lg">Visit Website</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </article>
+
+          <!-- 7. World Health Organization (Research & Science) -->
+          <article data-source-card data-category="science" class="glass-card rounded-xl p-gutter-lg h-full flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-icy-blue-soft text-light-primary font-headline text-title-lg shrink-0">WHO</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">World Health Organization</h3>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="self-start inline-flex items-center px-2.5 py-1 rounded-full bg-icy-blue-soft/90 text-light-primary font-label text-label-sm">Research &amp; Science</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Primary international public health research bulletins, epidemiological datasets, and clinical guidance.</p>
+            </div>
+            <a href="https://www.who.int" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md glass-pill text-light-primary hover:bg-light-surface-container-lowest/95 font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-lg">Visit Website</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </article>
+
+          <!-- 8. Press Information Bureau (Government Sources) -->
+          <article data-source-card data-category="government" class="glass-card rounded-xl p-gutter-lg h-full flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-lavender-soft text-light-secondary font-headline text-title-lg shrink-0">PIB</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">PIB Fact Check</h3>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="self-start inline-flex items-center px-2.5 py-1 rounded-full bg-lavender-soft text-light-secondary font-label text-label-sm">Government Sources</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Official government communication portal publishing primary policy releases and clarifying public circulars.</p>
+            </div>
+            <a href="https://pib.gov.in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md glass-pill text-light-primary hover:bg-light-surface-container-lowest/95 font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-lg">Visit Website</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </article>
+
+          <!-- 9. Associated Press Fact Check (News Organizations) -->
+          <article data-source-card data-category="news" class="glass-card rounded-xl p-gutter-lg h-full flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-icy-blue-soft text-light-primary font-headline text-title-lg shrink-0">AP</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">AP Fact Check</h3>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="self-start inline-flex items-center px-2.5 py-1 rounded-full bg-lavender-soft text-light-secondary font-label text-label-sm">News Organizations</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Independent news agency verification reporting on breaking events, public figures, and viral claims.</p>
+            </div>
+            <a href="https://apnews.com/hub/ap-fact-check" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md glass-pill text-light-primary hover:bg-light-surface-container-lowest/95 font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-lg">Visit Website</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </article>
+        </div>
+
+        <!-- No-match filter state -->
+        <div id="sources-empty" class="hidden glass-panel rounded-xl p-gutter-xl text-center flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-lg text-light-primary" aria-hidden="true">manage_search</span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No matching sources found</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Try another keyword or switch back to All Sources.</p>
+        </div>
+      </section>
+
+      <!-- SOURCE INFORMATION NOTE -->
+      <aside aria-label="Source reliability note" class="glass-pill rounded-xl px-gutter-lg py-gutter-md flex items-start sm:items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0 mt-0.5 sm:mt-0" aria-hidden="true">info</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Always compare information across multiple reliable sources. Source reliability does not automatically make every individual article or claim correct.
+        </p>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('sources-search');
+      const categoryButtons = document.querySelectorAll('[data-category-btn]');
+      const cards = Array.from(document.querySelectorAll('[data-source-card]'));
+      const emptyBox = document.getElementById('sources-empty');
+      const grid = document.getElementById('sources-grid');
+
+      let activeCategory = 'all';
+
+      const activeBtnClass = 'px-gutter-md py-2 rounded-full bg-light-surface-container-lowest/95 text-light-primary font-label text-label-md shadow-sm transition-colors duration-state-change';
+      const idleBtnClass = 'px-gutter-md py-2 rounded-full glass-pill text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change';
+
+      function filterSources() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+          const cat = card.getAttribute('data-category');
+          const text = card.textContent.toLowerCase();
+          const matchesCat = activeCategory === 'all' || cat === activeCategory;
+          const matchesQuery = !query || text.includes(query);
+          const show = matchesCat && matchesQuery;
+
+          card.classList.toggle('hidden', !show);
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyBox && grid) {
+          emptyBox.classList.toggle('hidden', visibleCount > 0);
+          emptyBox.classList.toggle('flex', visibleCount === 0);
+          grid.classList.toggle('hidden', visibleCount === 0);
+        }
+      }
+
+      categoryButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCategory = btn.getAttribute('data-category-btn') || 'all';
+          categoryButtons.forEach(function (b) {
+            const isActive = b === btn;
+            b.setAttribute('aria-pressed', String(isActive));
+            b.className = isActive ? activeBtnClass : idleBtnClass;
+          });
+          filterSources();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterSources);
+      }
+    })();
+  </script>
+
+
+</body></html>

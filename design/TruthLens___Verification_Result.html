@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TruthLens — Verification Results</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9c38b2193917bad9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pearl-white': '#FAFBFD',
+        'icy-blue': '#7BD0FF',
+        'icy-blue-soft': '#E3F3FF',
+        'lavender-accent': '#C8BFFF',
+        'lavender-soft': '#E5DEFF',
+        'light-primary': '#0041C6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D5BE3',
+        'light-on-primary-container': '#E2E5FF',
+        'light-secondary': '#5D4AC5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#9381FF',
+        'light-on-secondary-container': '#290091',
+        'light-tertiary': '#005575',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006F97',
+        'light-on-tertiary-container': '#CDEBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FD',
+        'light-on-background': '#191C1F',
+        'light-surface': '#F7F9FD',
+        'light-surface-dim': '#D8DADE',
+        'light-surface-bright': '#F7F9FD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F8',
+        'light-surface-container': '#ECEEF2',
+        'light-surface-container-high': '#E6E8EC',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1F',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3134',
+        'light-inverse-on-surface': '#EFF1F5',
+        'light-inverse-primary': '#B6C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#002780',
+        'dark-primary-container': '#2D5BE3',
+        'dark-on-primary-container': '#E2E5FF',
+        'dark-secondary': '#C8BFFF',
+        'dark-on-secondary': '#2E0A96',
+        'dark-secondary-container': '#452EAC',
+        'dark-on-secondary-container': '#B6ABFF',
+        'dark-tertiary': '#7BD0FF',
+        'dark-on-tertiary': '#00354A',
+        'dark-tertiary-container': '#006F97',
+        'dark-on-tertiary-container': '#CDEBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101417',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101417',
+        'dark-surface-dim': '#101417',
+        'dark-surface-bright': '#363A3D',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#191C1F',
+        'dark-surface-container': '#1D2023',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3134',
+        'dark-inverse-primary': '#1F51DA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .holo-canvas {
+      background:
+        radial-gradient(ellipse 80% 70% at 18% 20%, rgba(123, 208, 255, 0.52) 0%, rgba(123, 208, 255, 0) 60%),
+        radial-gradient(ellipse 65% 65% at 84% 76%, rgba(200, 191, 255, 0.48) 0%, rgba(200, 191, 255, 0) 58%),
+        radial-gradient(ellipse 50% 50% at 62% 12%, rgba(186, 226, 255, 0.62) 0%, rgba(186, 226, 255, 0) 58%),
+        linear-gradient(135deg, #F5F8FF 0%, #E3F0FF 46%, #DBE9FF 72%, #E7E1FF 100%);
+    }
+
+    .holo-ribbon-1 {
+      background: linear-gradient(120deg, rgba(123, 208, 255, 0.48) 0%, rgba(200, 191, 255, 0.42) 55%, rgba(255, 255, 255, 0.28) 100%);
+      filter: blur(52px);
+      animation: holoDrift 14s ease-in-out infinite alternate;
+    }
+
+    .holo-ribbon-2 {
+      background: linear-gradient(240deg, rgba(168, 216, 255, 0.5) 0%, rgba(190, 178, 255, 0.44) 60%, rgba(240, 246, 255, 0.24) 100%);
+      filter: blur(56px);
+      animation: holoDriftReverse 16s ease-in-out infinite alternate;
+    }
+
+    .glass-nav {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.68) 0%,
+        rgba(242, 248, 255, 0.54) 100%
+      );
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 32px -12px rgba(0, 65, 198, 0.1), inset 0 -1px 0 0 rgba(123, 208, 255, 0.28);
+    }
+
+    .glass-panel {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(244, 249, 255, 0.46) 52%,
+        rgba(227, 243, 255, 0.4) 100%
+      );
+      backdrop-filter: blur(32px) saturate(160%);
+      -webkit-backdrop-filter: blur(32px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow:
+        0 28px 64px -16px rgba(0, 65, 198, 0.14),
+        0 12px 32px -10px rgba(93, 74, 197, 0.1),
+        inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px 0 rgba(123, 208, 255, 0.38);
+    }
+
+    .glass-backplate {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.36) 0%, rgba(195, 226, 255, 0.28) 50%, rgba(212, 202, 255, 0.3) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 24px 60px -18px rgba(93, 74, 197, 0.14);
+    }
+
+    .glass-card {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.6) 0%,
+        rgba(244, 249, 255, 0.42) 100%
+      );
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 16px 36px -14px rgba(0, 65, 198, 0.11),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1), border-color 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.98);
+      box-shadow:
+        0 22px 44px -14px rgba(0, 65, 198, 0.16),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.98);
+    }
+
+    .glass-pill {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.66) 0%, rgba(227, 243, 255, 0.42) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 28px -8px rgba(0, 65, 198, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .iridescent-sheen {
+      background: linear-gradient(
+        125deg,
+        rgba(123, 208, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.1) 36%,
+        rgba(200, 191, 255, 0.26) 68%,
+        rgba(123, 208, 255, 0.2) 100%
+      );
+      background-size: 200% 200%;
+      animation: holoShimmer 10s ease-in-out infinite;
+    }
+
+    .btn-holo {
+      background: linear-gradient(135deg, #0041C6 0%, #2D5BE3 50%, #5D4AC5 100%);
+      background-size: 170% 170%;
+      box-shadow: 0 16px 34px -8px rgba(0, 65, 198, 0.38), inset 0 1.5px 0 0 rgba(255, 255, 255, 0.42);
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1), background-position 320ms ease;
+    }
+
+    .btn-holo:hover {
+      background-position: 100% 50%;
+      box-shadow: 0 20px 40px -8px rgba(93, 74, 197, 0.44), inset 0 1.5px 0 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .brand-holo-text {
+      background: linear-gradient(135deg, #0D1B3E 0%, #0041C6 42%, #4F8CFF 74%, #5D4AC5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(123, 208, 255, 0.45));
+    }
+
+    @keyframes holoShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes holoDrift {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(32px, -22px) scale(1.08); }
+    }
+
+    @keyframes holoDriftReverse {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(-28px, 24px) scale(1.07); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .holo-ribbon-1, .holo-ribbon-2, .iridescent-sheen, .glass-card, .btn-holo {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="holo-canvas text-light-on-surface font-body antialiased selection:bg-icy-blue-soft selection:text-light-primary">
+
+  <div class="relative min-h-screen w-full overflow-x-hidden holo-canvas flex flex-col">
+    <!-- Luminous Holographic Light Ribbons -->
+    <div aria-hidden="true" class="pointer-events-none fixed -top-24 -left-20 w-[520px] h-[520px] rounded-full holo-ribbon-1"></div>
+    <div aria-hidden="true" class="pointer-events-none fixed top-1/3 -right-16 w-[500px] h-[500px] rounded-full holo-ribbon-2"></div>
+    <div aria-hidden="true" class="pointer-events-none fixed -bottom-28 left-1/3 w-[520px] h-[520px] rounded-full holo-ribbon-1"></div>
+
+    <!-- TOP NAVIGATION BAR (Matches Dashboard & Verify Information Shell) -->
+    <header class="sticky top-0 z-30 glass-nav">
+      <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Brand Mark & Name -->
+        <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg glass-pill shrink-0">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" stroke="#0041C6" stroke-width="1.6"></circle>
+              <circle cx="12" cy="12" r="4.25" stroke="#5D4AC5" stroke-width="1.6"></circle>
+              <circle cx="14.2" cy="9.8" r="1.25" fill="#7BD0FF"></circle>
+            </svg>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline font-bold text-headline-md brand-holo-text tracking-tight">TruthLens</span>
+        </a>
+
+        <!-- Desktop Primary Navigation -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xs p-1.5 rounded-full glass-pill">
+          <a href="../dashboard/Dashboard.html" data-design-text-token="label-lg" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest/50 font-label text-label-lg transition-colors duration-state-change">Dashboard</a>
+          <a href="../verify-information/VerifyInformation.html" aria-current="page" data-design-text-token="label-lg" class="px-gutter-md py-2 rounded-full bg-light-surface-container-lowest/90 text-light-primary font-label text-label-lg shadow-sm transition-colors duration-state-change">Verify Information</a>
+          <a href="../dashboard/Dashboard.html#recent-verifications" data-design-text-token="label-lg" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest/50 font-label text-label-lg transition-colors duration-state-change">History</a>
+          <a href="#evidence-sources" data-design-text-token="label-lg" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-lowest/50 font-label text-label-lg transition-colors duration-state-change">Trusted Sources</a>
+        </nav>
+
+        <!-- Right Controls: Notifications & Profile -->
+        <div class="flex items-center gap-gutter-sm">
+          <button id="notifications-btn" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full glass-pill text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-light-primary"></span>
+          </button>
+
+          <button id="profile-btn" type="button" aria-label="User profile" class="inline-flex items-center gap-gutter-sm pl-1.5 pr-3 py-1.5 rounded-full glass-pill hover:bg-light-surface-container-lowest/80 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">EV</span>
+            <span data-design-text-token="label-lg" class="hidden sm:inline font-label text-label-lg text-light-on-surface">Elena Vance</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Bar -->
+      <nav aria-label="Mobile Primary" class="flex md:hidden flex-wrap items-center gap-gutter-xs px-page-margin pb-3">
+        <a href="../dashboard/Dashboard.html" data-design-text-token="label-md" class="shrink-0 px-3 py-1.5 rounded-full text-light-on-surface-variant font-label text-label-md">Dashboard</a>
+        <a href="../verify-information/VerifyInformation.html" aria-current="page" data-design-text-token="label-md" class="shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-lowest/90 text-light-primary font-label text-label-md">Verify Information</a>
+        <a href="../dashboard/Dashboard.html#recent-verifications" data-design-text-token="label-md" class="shrink-0 px-3 py-1.5 rounded-full text-light-on-surface-variant font-label text-label-md">History</a>
+        <a href="#evidence-sources" data-design-text-token="label-md" class="shrink-0 px-3 py-1.5 rounded-full text-light-on-surface-variant font-label text-label-md">Trusted Sources</a>
+      </nav>
+    </header>
+
+    <!-- MAIN VERIFICATION RESULT CONTENT -->
+    <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-page-margin lg:px-gutter-xl py-gutter-xl lg:py-section flex flex-col gap-gutter-xl">
+
+      <!-- RESULT HEADER & SUBMITTED CLAIM PREVIEW -->
+      <section aria-labelledby="result-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 id="result-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Verification Results</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">Analyzed Dec 09, 2026 • English • 4 Primary Sources Checked</p>
+          </div>
+
+          <!-- Interactive State Previewer (Verified / Likely Fake / Unverified) -->
+          <div role="group" aria-label="Preview verification status state" class="inline-flex items-center gap-gutter-xs p-1 rounded-full glass-pill self-start sm:self-auto">
+            <button type="button" data-state-btn="verified" class="px-3 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">Verified</button>
+            <button type="button" data-state-btn="fake" aria-pressed="true" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest/95 text-light-error font-label text-label-md shadow-sm transition-colors duration-state-change">Likely Fake</button>
+            <button type="button" data-state-btn="unverified" class="px-3 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">Unverified</button>
+          </div>
+        </div>
+
+        <!-- Submitted Claim Preview -->
+        <div class="glass-card rounded-xl px-gutter-lg py-gutter-md flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-title-lg text-light-primary mt-0.5 shrink-0" aria-hidden="true">format_quote</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Submitted Information</span>
+            <p id="claim-preview" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">“Global central banks announce unified digital currency rollout by Q2 2027, requiring mandatory citizen wallet migration.”</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN VISUAL FOCUS: VERIFICATION STATUS & CONFIDENCE INDICATOR -->
+      <section aria-label="Verification Verdict" class="relative">
+        <div aria-hidden="true" class="pointer-events-none absolute -inset-3 rounded-xl glass-backplate"></div>
+
+        <div class="relative rounded-xl glass-panel p-gutter-lg sm:p-gutter-xl lg:p-section overflow-hidden">
+          <div aria-hidden="true" class="pointer-events-none absolute inset-0 iridescent-sheen opacity-75"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <!-- Prominent Status Hero -->
+            <div class="lg:col-span-7 flex flex-col sm:flex-row sm:items-center gap-gutter-lg">
+              <div id="status-icon-wrap" class="inline-flex items-center justify-center w-20 h-20 rounded-xl bg-light-error-container/85 text-light-error shrink-0 shadow-sm">
+                <span id="status-icon" class="material-symbols-outlined text-display-lg" aria-hidden="true">gpp_bad</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Verification Status</span>
+                <h2 id="status-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-error">Likely Fake</h2>
+                <p id="status-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">Multiple authoritative central bank statements directly contradict this claim.</p>
+              </div>
+            </div>
+
+            <!-- Evidence-Based Confidence Indicator -->
+            <div class="lg:col-span-5 glass-card rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between gap-gutter-md">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Evidence Confidence</span>
+                <span id="confidence-value" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-error tabular-nums">86%</span>
+              </div>
+
+              <div class="w-full h-3 rounded-full bg-light-surface-container/90 overflow-hidden p-0.5">
+                <div id="confidence-bar" class="h-full rounded-full bg-light-error transition-all duration-surface-enter" style="width: 86%;"></div>
+              </div>
+
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Based on available public evidence. AI verification assists judgment and is not 100% definitive.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI ANALYSIS -->
+      <section aria-labelledby="ai-analysis-heading" class="glass-panel rounded-xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg glass-pill text-light-secondary shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+          </span>
+          <h2 id="ai-analysis-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">AI Analysis</h2>
+        </div>
+        <p id="ai-analysis-body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+          Cross-referencing against official policy calendars from the Bank for International Settlements (BIS), the Federal Reserve, and the European Central Bank found no announcement of a unified mandatory digital currency for Q2 2027. The phrasing matches recurring fabricated financial-mandate templates circulating on unverified messaging channels.
+        </p>
+      </section>
+
+      <!-- EVIDENCE & SOURCES (Supporting vs Contradicting) -->
+      <section id="evidence-sources" aria-labelledby="evidence-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="evidence-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Evidence &amp; Sources</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Supporting Evidence Column -->
+          <div class="glass-panel rounded-xl p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-icy-blue-soft text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                </span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Supporting Evidence</h3>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary bg-icy-blue-soft px-2.5 py-1 rounded-full">1 Related Context</span>
+            </div>
+
+            <article class="glass-card rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Bank for International Settlements (BIS)</span>
+                <a href="https://www.bis.org" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+                  <span>Source</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Central banks are conducting limited cross-border wholesale CBDC research pilots, which confirms active technical exploration—though not a mandatory retail rollout.</p>
+            </article>
+          </div>
+
+          <!-- Contradicting Evidence Column -->
+          <div class="glass-panel rounded-xl p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-light-error-container/85 text-light-error">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">cancel</span>
+                </span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Contradicting Evidence</h3>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-error bg-light-error-container/85 px-2.5 py-1 rounded-full">2 Direct Refutations</span>
+            </div>
+
+            <article class="glass-card rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">European Central Bank — Press Room</span>
+                <a href="https://www.ecb.europa.eu" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+                  <span>Source</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Official ECB digital euro updates explicitly state that any future issuance would remain optional alongside physical cash, with no mandatory migration deadline.</p>
+            </article>
+
+            <article class="glass-card rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Reuters Fact Check</span>
+                <a href="https://www.reuters.com/fact-check" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+                  <span>Source</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Confirmed no joint G20 or central bank directive exists mandating citizen wallet migration by Q2 2027.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTION BUTTONS -->
+      <section aria-label="Next actions" class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-md glass-pill text-light-on-surface hover:bg-light-surface-container-lowest/90 font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Back to Dashboard</span>
+          </a>
+
+          <a href="../dashboard/Dashboard.html#recent-verifications" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-md glass-pill text-light-on-surface hover:bg-light-surface-container-lowest/90 font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">View History</span>
+          </a>
+        </div>
+
+        <a href="../verify-information/VerifyInformation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="btn-holo inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-md text-light-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+          <span data-design-text-token="label-lg">Verify Another Information</span>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const stateButtons = document.querySelectorAll('[data-state-btn]');
+      const statusIconWrap = document.getElementById('status-icon-wrap');
+      const statusIcon = document.getElementById('status-icon');
+      const statusTitle = document.getElementById('status-title');
+      const statusSubtitle = document.getElementById('status-subtitle');
+      const confidenceValue = document.getElementById('confidence-value');
+      const confidenceBar = document.getElementById('confidence-bar');
+      const aiAnalysisBody = document.getElementById('ai-analysis-body');
+
+      const STATES = {
+        verified: {
+          title: 'Verified',
+          subtitle: 'Corroborated by multiple independent primary records and official releases.',
+          icon: 'verified',
+          wrapClass: 'inline-flex items-center justify-center w-20 h-20 rounded-xl bg-icy-blue-soft text-light-primary shrink-0 shadow-sm',
+          titleClass: 'font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary',
+          confText: '91%',
+          confClass: 'font-headline text-headline-md text-light-primary tabular-nums',
+          barClass: 'h-full rounded-full bg-light-primary transition-all duration-surface-enter',
+          barWidth: '91%',
+          analysis: 'Primary documentation from official institutional registries aligns with the submitted claim across dates, figures, and named policy statements.',
+          btnActiveClass: 'px-3 py-1.5 rounded-full bg-light-surface-container-lowest/95 text-light-primary font-label text-label-md shadow-sm transition-colors duration-state-change'
+        },
+        fake: {
+          title: 'Likely Fake',
+          subtitle: 'Multiple authoritative central bank statements directly contradict this claim.',
+          icon: 'gpp_bad',
+          wrapClass: 'inline-flex items-center justify-center w-20 h-20 rounded-xl bg-light-error-container/85 text-light-error shrink-0 shadow-sm',
+          titleClass: 'font-headline text-headline-lg-mobile lg:text-headline-lg text-light-error',
+          confText: '86%',
+          confClass: 'font-headline text-headline-md text-light-error tabular-nums',
+          barClass: 'h-full rounded-full bg-light-error transition-all duration-surface-enter',
+          barWidth: '86%',
+          analysis: 'Cross-referencing against official policy calendars from the Bank for International Settlements (BIS), the Federal Reserve, and the European Central Bank found no announcement of a unified mandatory digital currency for Q2 2027. The phrasing matches recurring fabricated financial-mandate templates circulating on unverified messaging channels.',
+          btnActiveClass: 'px-3 py-1.5 rounded-full bg-light-surface-container-lowest/95 text-light-error font-label text-label-md shadow-sm transition-colors duration-state-change'
+        },
+        unverified: {
+          title: 'Unverified',
+          subtitle: 'Available public evidence is currently insufficient to confirm or refute this claim.',
+          icon: 'pending',
+          wrapClass: 'inline-flex items-center justify-center w-20 h-20 rounded-xl bg-lavender-soft text-light-secondary shrink-0 shadow-sm',
+          titleClass: 'font-headline text-headline-lg-mobile lg:text-headline-lg text-light-secondary',
+          confText: '48%',
+          confClass: 'font-headline text-headline-md text-light-secondary tabular-nums',
+          barClass: 'h-full rounded-full bg-light-secondary transition-all duration-surface-enter',
+          barWidth: '48%',
+          analysis: 'Preliminary technical reports mention related discussions, but no official confirmation or formal rebuttal has been published by primary institutions yet.',
+          btnActiveClass: 'px-3 py-1.5 rounded-full bg-light-surface-container-lowest/95 text-light-secondary font-label text-label-md shadow-sm transition-colors duration-state-change'
+        }
+      };
+
+      const idleBtnClass = 'px-3 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change';
+
+      stateButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-state-btn');
+          const cfg = STATES[key];
+          if (!cfg) return;
+
+          stateButtons.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active ? cfg.btnActiveClass : idleBtnClass;
+          });
+
+          statusIconWrap.className = cfg.wrapClass;
+          statusIcon.textContent = cfg.icon;
+          statusTitle.className = cfg.titleClass;
+          statusTitle.textContent = cfg.title;
+          statusSubtitle.textContent = cfg.subtitle;
+          confidenceValue.className = cfg.confClass;
+          confidenceValue.textContent = cfg.confText;
+          confidenceBar.className = cfg.barClass;
+          confidenceBar.style.width = cfg.barWidth;
+          aiAnalysisBody.textContent = cfg.analysis;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
