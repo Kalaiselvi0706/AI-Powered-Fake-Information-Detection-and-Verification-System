@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import cors from 'cors';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,7 +16,9 @@ import type {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DATA_FILE = path.join(__dirname, '.truthlens-store.json');
+const DATA_FILE = path.resolve(
+  process.env.TRUTHLENS_STORE_FILE || path.join(__dirname, '.truthlens-store.json')
+);
 
 interface StoredAccount {
   profile: UserProfile;
@@ -271,6 +274,38 @@ function parseDataUrl(dataUrl: string): { mimeType: string; data: string } | nul
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: '15mb' }));
+
+  const configuredOrigins = [
+    process.env.FRONTEND_URL,
+    process.env.FRONTEND_URLS,
+  ]
+    .filter((value): value is string => Boolean(value))
+    .flatMap((value) => value.split(','))
+    .map((value) => value.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+  const localOriginPattern = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
+  app.use(
+    cors({
+      origin(origin, callback) {
+        if (
+          !origin ||
+          configuredOrigins.includes(origin) ||
+          (process.env.NODE_ENV !== 'production' && localOriginPattern.test(origin))
+        ) {
+          callback(null, true);
+          return;
+        }
+        callback(null, false);
+      },
+      methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+      optionsSuccessStatus: 204,
+    })
+  );
+
+  app.get('/api/health', (_req, res) => {
+    res.json({ ok: true });
+  });
 
   // Auth & Profile Routes
   app.get('/api/me', (_req, res) => {
@@ -655,7 +690,7 @@ Rules:
     }
   });
 
-  // Frontend serving (Vite dev middleware or production dist)
+  // Vite middleware is used only for local development.
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -663,12 +698,6 @@ Rules:
       appType: 'spa',
     });
     app.use(vite.middlewares);
-  } else {
-    const distDir = path.join(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
-    });
   }
 
   const port = Number(process.env.PORT) || 3000;

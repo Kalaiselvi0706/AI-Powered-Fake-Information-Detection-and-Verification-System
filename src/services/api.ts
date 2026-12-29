@@ -1,8 +1,7 @@
 import type { AnalysisLanguage, VerificationRecord } from "../types";
+import { FLASK_API_URL } from "../config/api";
 
-const API_URL = (
-  import.meta.env.VITE_FLASK_API_URL ?? "http://127.0.0.1:5000"
-).replace(/\/$/, "");
+const API_URL = FLASK_API_URL;
 
 type HistoryPayload = {
   input_text?: string;

@@ -20,6 +20,7 @@ import {
   deleteHistory,
   getVerificationHistory,
 } from './services/api';
+import { expressApiUrl } from './config/api';
 
 function buildNotifications(verifications: VerificationRecord[]): NotificationItem[] {
   return verifications.slice(0, 4).map((item, idx) => {
@@ -52,7 +53,7 @@ export default function App() {
   const fetchInitialData = useCallback(async () => {
     setLoading(true);
     try {
-      const meRes = await fetch('/api/me');
+      const meRes = await fetch(expressApiUrl('/api/me'));
       let verJson: { verifications: VerificationRecord[] } = { verifications: [] };
       try {
         verJson = await getVerificationHistory();
@@ -154,7 +155,7 @@ export default function App() {
 
   const handleUpdateUser = useCallback(
     async (patch: Partial<UserProfile> & { newPassword?: string }) => {
-      const res = await fetch('/api/me', {
+      const res = await fetch(expressApiUrl('/api/me'), {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(patch),
@@ -169,7 +170,7 @@ export default function App() {
   );
 
   const handleDeleteAccount = useCallback(async () => {
-    const res = await fetch('/api/me', { method: 'DELETE' });
+    const res = await fetch(expressApiUrl('/api/me'), { method: 'DELETE' });
     if (res.ok) {
       setUser(null);
       setScreen('register');
@@ -177,14 +178,14 @@ export default function App() {
   }, []);
 
   const handleLogout = useCallback(async () => {
-    await fetch('/api/auth/logout', { method: 'POST' });
+    await fetch(expressApiUrl('/api/auth/logout'), { method: 'POST' });
     setUser(null);
     setScreen('login');
   }, []);
 
   const handleLogin = useCallback(
     async (payload: { email: string; password: string }) => {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(expressApiUrl('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -212,7 +213,7 @@ export default function App() {
 
   const handleRegister = useCallback(
     async (payload: { fullName: string; email: string; password: string }) => {
-      const res = await fetch('/api/auth/register', {
+      const res = await fetch(expressApiUrl('/api/auth/register'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
