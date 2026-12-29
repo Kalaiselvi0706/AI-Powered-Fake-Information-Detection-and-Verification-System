@@ -61,6 +61,19 @@ export function ResultView({ record, onNavigate }: ResultViewProps) {
     <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-page-margin lg:px-gutter-xl py-gutter-xl lg:py-section flex flex-col gap-gutter-xl">
       {/* RESULT HEADER & SUBMITTED CLAIM PREVIEW */}
       <section aria-labelledby="result-heading" className="flex flex-col gap-gutter-md">
+        {record.demoMode && (
+          <div
+            role="status"
+            className="glass-card rounded-xl px-gutter-lg py-gutter-md border border-light-secondary/30 dark:border-dark-secondary/30"
+          >
+            <p className="font-label text-label-lg text-light-secondary dark:text-dark-secondary">
+              Demo Sample - Not Live AI Verification
+            </p>
+            <p className="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              This result is a predefined illustrative sample shown because Gemini quota is unavailable.
+            </p>
+          </div>
+        )}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
           <div className="flex flex-col gap-gutter-xs">
             <h1

@@ -249,6 +249,11 @@ export function HistoryView({
                       >
                         {formatDateTime(item.createdAt)}
                       </time>
+                      {item.demoMode && (
+                        <span className="font-label text-label-md text-light-secondary dark:text-dark-secondary bg-lavender-soft dark:bg-indigo-950/60 px-2.5 py-1 rounded-full whitespace-nowrap">
+                          Demo Sample - Not Live AI Verification
+                        </span>
+                      )}
                     </div>
                     <p className="font-title text-title-md text-light-on-surface dark:text-dark-on-surface text-pretty">
                       {item.claim}

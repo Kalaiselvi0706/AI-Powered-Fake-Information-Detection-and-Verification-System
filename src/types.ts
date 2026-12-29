@@ -34,6 +34,7 @@ export interface VerificationRecord {
   sourcesChecked: number;
   language: AnalysisLanguage;
   createdAt: string;
+  demoMode?: boolean;
 }
 
 export interface UserProfile {

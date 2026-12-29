@@ -44,7 +44,8 @@ def create_table():
         "contradicting_evidence": "TEXT DEFAULT '[]'",
         "sources_checked": "INTEGER DEFAULT 0",
         "language": "TEXT DEFAULT 'English'",
-        "image_name": "TEXT"
+        "image_name": "TEXT",
+        "demo_mode": "INTEGER DEFAULT 0"
     }
 
     for column, definition in new_columns.items():

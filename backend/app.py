@@ -21,6 +21,41 @@ app = Flask(__name__)
 CORS(app)
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 
+DEMO_SAMPLES = {
+    "water boils at 100 degrees celsius at standard atmospheric pressure": {
+        "claim": "Water boils at 100 degrees Celsius at standard atmospheric pressure.",
+        "status": "verified",
+        "confidence": 95,
+        "statusSubtitle": "Illustrative demo result: this claim is broadly established under standard atmospheric pressure.",
+        "shortSummary": "Illustrative demo: water boils at 100 degrees Celsius at standard atmospheric pressure.",
+        "aiAnalysis": "DEMO SAMPLE - Not Live AI Verification. This illustrative result is predefined for college demonstration only. It is not a live Gemini verification and does not contain live source evidence.",
+    },
+    "the earth is flat": {
+        "claim": "The Earth is flat.",
+        "status": "fake",
+        "confidence": 96,
+        "statusSubtitle": "Illustrative demo result: this claim conflicts with well-established scientific evidence.",
+        "shortSummary": "Illustrative demo: the flat-Earth claim is not supported.",
+        "aiAnalysis": "DEMO SAMPLE - Not Live AI Verification. This illustrative result is predefined for college demonstration only. It is not a live Gemini verification and does not contain live source evidence.",
+    },
+    "india won the 2023 cricket world cup": {
+        "claim": "India won the 2023 Cricket World Cup.",
+        "status": "unverified",
+        "confidence": 55,
+        "statusSubtitle": "Illustrative demo result: this sample is intentionally shown as unverified.",
+        "shortSummary": "Illustrative demo: the sample claim is intentionally unverified.",
+        "aiAnalysis": "DEMO SAMPLE - Not Live AI Verification. This illustrative result is predefined for college demonstration only. It is not a live Gemini verification and does not contain live source evidence.",
+    },
+    "a new medicine cures all cancers": {
+        "claim": "A new medicine cures all cancers.",
+        "status": "unverified",
+        "confidence": 52,
+        "statusSubtitle": "Illustrative demo result: this broad medical claim lacks sufficient verified evidence.",
+        "shortSummary": "Illustrative demo: the broad cancer-cure claim is intentionally unverified.",
+        "aiAnalysis": "DEMO SAMPLE - Not Live AI Verification. This illustrative result is predefined for college demonstration only. It is not a live Gemini verification and does not contain live source evidence.",
+    },
+}
+
 
 def parse_json_response(text):
     candidate = text.strip()
@@ -48,6 +83,14 @@ def normalize_status(raw):
     if "fake" in value or "false" in value or "misleading" in value:
         return "fake"
     return "unverified"
+
+
+def normalize_claim(claim):
+    return re.sub(r"[^a-z0-9]+", " ", str(claim or "").lower()).strip()
+
+
+def get_demo_sample(claim):
+    return DEMO_SAMPLES.get(normalize_claim(claim))
 
 
 def clamp_confidence(raw, status):
@@ -177,6 +220,25 @@ def get_gemini_error_response(error):
     }, 502
 
 
+def build_demo_record(sample, language, image_name):
+    return {
+        "id": "",
+        "claim": sample["claim"],
+        "imageName": image_name or None,
+        "status": sample["status"],
+        "confidence": sample["confidence"],
+        "statusSubtitle": sample["statusSubtitle"],
+        "shortSummary": sample["shortSummary"],
+        "aiAnalysis": sample["aiAnalysis"],
+        "supportingEvidence": [],
+        "contradictingEvidence": [],
+        "sourcesChecked": 0,
+        "language": language,
+        "createdAt": datetime.now(timezone.utc).isoformat(),
+        "demoMode": True,
+    }
+
+
 @app.route("/")
 def home():
     return jsonify({"message": "TruthLens Backend is Running!"})
@@ -193,9 +255,9 @@ def save_history():
             input_text, result, explanation, confidence,
             status_subtitle, short_summary,
             supporting_evidence, contradicting_evidence,
-            sources_checked, language, image_name
+            sources_checked, language, image_name, demo_mode
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         data.get("claim", data.get("input_text", "")),
         data.get("status", data.get("result", "unverified")),
@@ -207,7 +269,8 @@ def save_history():
         json.dumps(data.get("contradictingEvidence", [])),
         data.get("sourcesChecked", 0),
         data.get("language", "English"),
-        data.get("imageName")
+        data.get("imageName"),
+        1 if data.get("demoMode") else 0
     ))
 
     conn.commit()
@@ -242,6 +305,7 @@ def get_history():
             "sourcesChecked": row["sources_checked"],
             "language": row["language"],
             "imageName": row["image_name"],
+            "demoMode": bool(row["demo_mode"]),
             "createdAt": row["created_at"]
         })
 
@@ -271,9 +335,9 @@ def save_verification_record(record):
                 input_text, result, explanation, confidence,
                 status_subtitle, short_summary,
                 supporting_evidence, contradicting_evidence,
-                sources_checked, language, image_name
+                sources_checked, language, image_name, demo_mode
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
             record["claim"],
             record["status"],
@@ -286,6 +350,7 @@ def save_verification_record(record):
             record["sourcesChecked"],
             record["language"],
             record["imageName"],
+            1 if record.get("demoMode") else 0,
         ))
         conn.commit()
         record["id"] = str(cursor.lastrowid)
@@ -314,7 +379,9 @@ def analyze_verification():
         }), 503
 
     system_prompt = f"""You are TruthLens, a rigorous, neutral, evidence-based information verification engine.
-Verify the submitted claim or screenshot using real-world public facts and Google Search grounding.
+Verify the submitted claim or screenshot using your available factual knowledge.
+Never invent publisher names, source names, URLs, or evidence.
+If reliable evidence or source URLs are unavailable, use status "unverified" and return empty evidence arrays.
 Respond ONLY with a single valid JSON object (no markdown commentary outside the JSON) using this exact schema:
 {{
   "extractedClaim": "Concise 1-2 sentence statement of the claim being verified.",
@@ -351,11 +418,12 @@ Keep JSON keys and status enum in English."""
             config=types.GenerateContentConfig(
                 system_instruction=system_prompt,
                 response_mime_type="application/json",
-                tools=[types.Tool(google_search=types.GoogleSearch())],
             ),
         )
         raw_text = getattr(response, "text", "") or ""
-        parsed = parse_json_response(raw_text) or {}
+        parsed = parse_json_response(raw_text)
+        if parsed is None:
+            raise ValueError("Gemini returned invalid JSON.")
         status = normalize_status(parsed.get("status"))
         confidence = clamp_confidence(parsed.get("confidence"), status)
         grounded_sources = get_grounded_sources(response)
@@ -382,19 +450,26 @@ Keep JSON keys and status enum in English."""
             "aiAnalysis": ai_analysis or raw_text.strip() or "Analysis completed using available evidence.",
             "supportingEvidence": supporting_evidence,
             "contradictingEvidence": contradicting_evidence,
-            "sourcesChecked": max(
-                1,
-                len(supporting_evidence) + len(contradicting_evidence),
-                len(grounded_sources),
+            "sourcesChecked": (
+                len(supporting_evidence)
+                + len(contradicting_evidence)
+                + len(grounded_sources)
             ),
             "language": language,
             "createdAt": datetime.now(timezone.utc).isoformat(),
+            "demoMode": False,
         }
         save_verification_record(record)
         return jsonify({"verification": record}), 201
     except Exception as error:
         app.logger.exception("Gemini verification failed")
-        response, status_code = get_gemini_error_response(error)
+        error_response, status_code = get_gemini_error_response(error)
+        demo_sample = get_demo_sample(clean_claim)
+        if demo_sample:
+            demo_record = build_demo_record(demo_sample, language, image_name)
+            save_verification_record(demo_record)
+            return jsonify({"verification": demo_record}), 201
+        response, status_code = error_response, status_code
         return jsonify(response), status_code
 
 
