@@ -15,6 +15,11 @@ import { HistoryView } from './components/HistoryView';
 import { TrustedSourcesView } from './components/TrustedSourcesView';
 import { ProfileView } from './components/ProfileView';
 import { AuthView } from './components/AuthView';
+import {
+  analyzeVerification,
+  deleteHistory,
+  getVerificationHistory,
+} from './services/api';
 
 function buildNotifications(verifications: VerificationRecord[]): NotificationItem[] {
   return verifications.slice(0, 4).map((item, idx) => {
@@ -47,18 +52,22 @@ export default function App() {
   const fetchInitialData = useCallback(async () => {
     setLoading(true);
     try {
-      const [meRes, verRes] = await Promise.all([
-        fetch('/api/me'),
-        fetch('/api/verifications'),
-      ]);
+      const meRes = await fetch('/api/me');
+      let verJson: { verifications: VerificationRecord[] } = { verifications: [] };
+      try {
+        verJson = await getVerificationHistory();
+      } catch (error) {
+        setBannerError(
+          error instanceof Error
+            ? error.message
+            : 'Failed to load verification history from the Flask server.'
+        );
+      }
 
-      if (verRes.ok) {
-        const verJson = (await verRes.json()) as { verifications: VerificationRecord[] };
-        const list = verJson.verifications ?? [];
-        setVerifications(list);
-        if (list.length > 0) {
-          setSelectedVerificationId((prev) => prev ?? list[0].id);
-        }
+      const list = verJson.verifications ?? [];
+      setVerifications(list);
+      if (list.length > 0) {
+        setSelectedVerificationId((prev) => prev ?? list[0].id);
       }
 
       if (meRes.ok) {
@@ -113,22 +122,7 @@ export default function App() {
       imageName?: string;
       language: AnalysisLanguage;
     }): Promise<VerificationRecord> => {
-      const res = await fetch('/api/verifications/analyze', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      const data = (await res.json()) as {
-        verification?: VerificationRecord;
-        error?: string;
-      };
-
-      if (!res.ok || !data.verification) {
-        throw new Error(data.error || 'Verification request failed.');
-      }
-
-      const created = data.verification;
+      const created = await analyzeVerification(payload);
       setVerifications((prev) => [created, ...prev]);
       setSelectedVerificationId(created.id);
       return created;
@@ -138,21 +132,22 @@ export default function App() {
 
   const handleDeleteVerification = useCallback(
     async (id: string) => {
-      const res = await fetch(`/api/verifications/${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-      });
-      if (!res.ok) {
-        const err = (await res.json().catch(() => ({}))) as { error?: string };
-        setBannerError(err.error || 'Failed to delete verification item.');
-        return;
+      try {
+        await deleteHistory(id);
+        setVerifications((prev) => {
+          const next = prev.filter((item) => item.id !== id);
+          if (selectedVerificationId === id) {
+            setSelectedVerificationId(next[0]?.id ?? null);
+          }
+          return next;
+        });
+      } catch (error) {
+        setBannerError(
+          error instanceof Error
+            ? error.message
+            : 'Failed to delete verification item from the Flask server.'
+        );
       }
-      setVerifications((prev) => {
-        const next = prev.filter((item) => item.id !== id);
-        if (selectedVerificationId === id) {
-          setSelectedVerificationId(next[0]?.id ?? null);
-        }
-        return next;
-      });
     },
     [selectedVerificationId]
   );
@@ -199,10 +194,15 @@ export default function App() {
         throw new Error(data.error || 'Unable to sign in.');
       }
       setUser(data.user);
-      const verRes = await fetch('/api/verifications');
-      if (verRes.ok) {
-        const verJson = (await verRes.json()) as { verifications: VerificationRecord[] };
+      try {
+        const verJson = await getVerificationHistory();
         setVerifications(verJson.verifications ?? []);
+      } catch (error) {
+        setBannerError(
+          error instanceof Error
+            ? error.message
+            : 'Failed to load verification history from the Flask server.'
+        );
       }
       setScreen('dashboard');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -222,10 +222,15 @@ export default function App() {
         throw new Error(data.error || 'Unable to create account.');
       }
       setUser(data.user);
-      const verRes = await fetch('/api/verifications');
-      if (verRes.ok) {
-        const verJson = (await verRes.json()) as { verifications: VerificationRecord[] };
+      try {
+        const verJson = await getVerificationHistory();
         setVerifications(verJson.verifications ?? []);
+      } catch (error) {
+        setBannerError(
+          error instanceof Error
+            ? error.message
+            : 'Failed to load verification history from the Flask server.'
+        );
       }
       setScreen('dashboard');
       window.scrollTo({ top: 0, behavior: 'smooth' });

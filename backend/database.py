@@ -1,7 +1,10 @@
 import sqlite3
+from pathlib import Path
+
+DATABASE_PATH = Path(__file__).resolve().with_name("truthlens.db")
 
 def get_db_connection():
-    conn = sqlite3.connect("truthlens.db")
+    conn = sqlite3.connect(DATABASE_PATH)
     conn.row_factory = sqlite3.Row
     return conn
 
