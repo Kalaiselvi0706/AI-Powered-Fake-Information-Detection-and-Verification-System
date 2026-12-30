@@ -322,7 +322,7 @@ def get_history():
         history.append({
             "id": str(row["id"]),
             "claim": row["input_text"],
-            "status": row["result"],
+            "status": normalize_status(row["result"]),
             "confidence": row["confidence"],
             "statusSubtitle": row["status_subtitle"],
             "shortSummary": row["short_summary"],

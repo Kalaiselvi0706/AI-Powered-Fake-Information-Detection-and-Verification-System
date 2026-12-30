@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { spawn } from 'node:child_process';
 import cors from 'cors';
 import express from 'express';
 import fs from 'node:fs';
@@ -302,6 +303,39 @@ async function startServer() {
       optionsSuccessStatus: 204,
     })
   );
+
+  if (process.env.NODE_ENV !== 'production') {
+    const pythonCandidates = [
+      { command: 'python', args: ['backend/app.py'] },
+      { command: 'python3', args: ['backend/app.py'] },
+      { command: 'py', args: ['-3', 'backend/app.py'] },
+    ];
+
+    const startFlask = (candidateIndex: number) => {
+      const candidate = pythonCandidates[candidateIndex];
+      if (!candidate) {
+        console.error(
+          'Unable to start Flask: install Python and ensure python, python3, or py is available.'
+        );
+        return;
+      }
+
+      const flask = spawn(candidate.command, candidate.args, {
+        cwd: __dirname,
+        env: { ...process.env, PORT: '5001' },
+        stdio: 'inherit',
+      });
+      flask.on('error', (error) => {
+        if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+          startFlask(candidateIndex + 1);
+          return;
+        }
+        console.error('Unable to start Flask:', error);
+      });
+    };
+
+    startFlask(0);
+  }
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });

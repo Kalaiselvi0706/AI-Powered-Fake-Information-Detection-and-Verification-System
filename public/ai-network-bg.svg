@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200" fill="none">
+  <defs>
+    <radialGradient id="blueGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(310 280) rotate(52) scale(620 720)">
+      <stop stop-color="#7BD0FF" stop-opacity=".34"/>
+      <stop offset=".55" stop-color="#0041C6" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#0041C6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violetGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1530 790) rotate(130) scale(680 760)">
+      <stop stop-color="#C8BFFF" stop-opacity=".32"/>
+      <stop offset=".52" stop-color="#5D4AC5" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#5D4AC5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lineBlue" x1="0" y1="0" x2="1920" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7BD0FF" stop-opacity=".1"/>
+      <stop offset=".45" stop-color="#2D5BE3" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#C8BFFF" stop-opacity=".15"/>
+    </linearGradient>
+    <linearGradient id="lineViolet" x1="1920" y1="0" x2="0" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C8BFFF" stop-opacity=".16"/>
+      <stop offset=".5" stop-color="#5D4AC5" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#7BD0FF" stop-opacity=".12"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="circuit" width="88" height="88" patternUnits="userSpaceOnUse">
+      <path d="M0 44H28L38 34H58L68 44H88M44 0V24L34 34M44 88V64L54 54" stroke="#7BD0FF" stroke-opacity=".12" stroke-width="1"/>
+      <circle cx="44" cy="44" r="2" fill="#C8BFFF" fill-opacity=".18"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1200" fill="url(#blueGlow)"/>
+  <rect width="1920" height="1200" fill="url(#violetGlow)"/>
+  <rect width="1920" height="1200" fill="url(#circuit)" opacity=".72"/>
+
+  <g stroke="url(#lineBlue)" stroke-width="1.8" opacity=".68">
+    <path d="M-50 150L130 72L305 175L465 74L625 192L805 70L980 198L1160 82L1335 190L1510 68L1700 180L1970 86"/>
+    <path d="M-20 430L155 338L335 448L505 350L685 475L865 345L1040 465L1215 355L1395 478L1575 350L1770 455L1950 335"/>
+    <path d="M-40 735L145 628L325 748L495 638L675 765L850 630L1030 752L1210 642L1385 770L1565 638L1745 752L1960 625"/>
+    <path d="M-20 1015L165 918L345 1035L520 915L700 1042L880 920L1060 1040L1240 925L1420 1048L1600 915L1780 1035L1950 925"/>
+    <path d="M130 72L155 338L145 628L165 918M305 175L335 448L325 748L345 1035M465 74L505 350L495 638L520 915M625 192L685 475L675 765L700 1042M805 70L865 345L850 630L880 920M980 198L1040 465L1030 752L1060 1040M1160 82L1215 355L1210 642L1240 925M1335 190L1395 478L1385 770L1420 1048M1510 68L1575 350L1565 638L1600 915M1700 180L1770 455L1745 752L1780 1035"/>
+  </g>
+  <g stroke="url(#lineViolet)" stroke-width="1.35" opacity=".58">
+    <path d="M45 260L225 235L395 285L570 225L745 300L920 230L1095 305L1270 225L1445 295L1620 220L1800 300L1945 245"/>
+    <path d="M25 565L205 530L380 585L555 520L730 590L905 525L1080 595L1255 520L1430 590L1605 525L1780 595L1950 535"/>
+    <path d="M35 870L215 825L390 885L565 815L740 895L915 820L1090 895L1265 815L1440 890L1615 820L1790 895L1950 825"/>
+    <path d="M225 235L205 530L215 825M395 285L380 585L390 885M570 225L555 520L565 815M745 300L730 590L740 895M920 230L905 525L915 820M1095 305L1080 595L1090 895M1270 225L1255 520L1265 815M1445 295L1430 590L1440 890M1620 220L1605 525L1615 820M1800 300L1780 595L1790 895"/>
+  </g>
+
+  <g fill="#7BD0FF" filter="url(#glow)">
+    <circle cx="130" cy="72" r="5"/><circle cx="305" cy="175" r="4"/><circle cx="465" cy="74" r="6"/>
+    <circle cx="625" cy="192" r="4"/><circle cx="805" cy="70" r="5"/><circle cx="980" cy="198" r="4"/>
+    <circle cx="1160" cy="82" r="6"/><circle cx="1335" cy="190" r="4"/><circle cx="1510" cy="68" r="5"/>
+    <circle cx="1700" cy="180" r="4"/><circle cx="155" cy="338" r="5"/><circle cx="505" cy="350" r="4"/>
+    <circle cx="865" cy="345" r="6"/><circle cx="1215" cy="355" r="4"/><circle cx="1575" cy="350" r="5"/>
+    <circle cx="145" cy="628" r="4"/><circle cx="495" cy="638" r="6"/><circle cx="850" cy="630" r="4"/>
+    <circle cx="1210" cy="642" r="5"/><circle cx="1565" cy="638" r="4"/><circle cx="165" cy="918" r="5"/>
+    <circle cx="520" cy="915" r="4"/><circle cx="880" cy="920" r="6"/><circle cx="1240" cy="925" r="4"/>
+    <circle cx="1600" cy="915" r="5"/>
+  </g>
+  <g fill="#C8BFFF" filter="url(#glow)">
+    <circle cx="225" cy="235" r="4"/><circle cx="395" cy="285" r="5"/><circle cx="570" cy="225" r="4"/>
+    <circle cx="745" cy="300" r="6"/><circle cx="920" cy="230" r="4"/><circle cx="1095" cy="305" r="5"/>
+    <circle cx="1270" cy="225" r="4"/><circle cx="1445" cy="295" r="6"/><circle cx="1620" cy="220" r="4"/>
+    <circle cx="1800" cy="300" r="5"/><circle cx="205" cy="530" r="4"/><circle cx="555" cy="520" r="5"/>
+    <circle cx="905" cy="525" r="4"/><circle cx="1255" cy="520" r="6"/><circle cx="1605" cy="525" r="4"/>
+    <circle cx="215" cy="825" r="5"/><circle cx="565" cy="815" r="4"/><circle cx="915" cy="820" r="6"/>
+    <circle cx="1265" cy="815" r="4"/><circle cx="1615" cy="820" r="5"/>
+  </g>
+  <g fill="#FFFFFF" opacity=".78" filter="url(#glow)">
+    <circle cx="335" cy="448" r="3"/><circle cx="685" cy="475" r="3"/><circle cx="1035" cy="465" r="3"/>
+    <circle cx="1395" cy="478" r="3"/><circle cx="325" cy="748" r="3"/><circle cx="675" cy="765" r="3"/>
+    <circle cx="1030" cy="752" r="3"/><circle cx="1385" cy="770" r="3"/><circle cx="345" cy="1035" r="3"/>
+    <circle cx="700" cy="1042" r="3"/><circle cx="1060" cy="1040" r="3"/><circle cx="1420" cy="1048" r="3"/>
+  </g>
+  <g stroke="#7BD0FF" stroke-opacity=".25" stroke-width="1">
+    <path d="M55 112H180V156H265"/><path d="M1635 100H1760V145H1885"/>
+    <path d="M25 1090H150V1045H235"/><path d="M1685 1090H1810V1045H1895"/>
+    <path d="M920 25V85H975V125"/><path d="M920 1175V1115H975V1075"/>
+  </g>
+</svg>

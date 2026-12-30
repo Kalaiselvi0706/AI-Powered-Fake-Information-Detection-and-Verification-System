@@ -1,4 +1,13 @@
-import type { VerificationStatus } from '../types';
+import type { VerificationRecord, VerificationStatus } from '../types';
+
+export function countVerificationStatuses(verifications: VerificationRecord[]) {
+  return {
+    total: verifications.length,
+    verified: verifications.filter((v) => v.status === 'verified').length,
+    fake: verifications.filter((v) => v.status === 'fake').length,
+    unverified: verifications.filter((v) => v.status === 'unverified').length,
+  };
+}
 
 export function getInitials(fullName: string): string {
   const parts = fullName.trim().split(/\s+/).filter(Boolean);

@@ -1,6 +1,11 @@
 import { useState, useMemo } from 'react';
 import type { AppScreen, VerificationRecord, VerificationStatus } from '../types';
-import { formatDateTime, getDateBucket, getStatusMeta } from '../utils/formatters';
+import {
+  countVerificationStatuses,
+  formatDateTime,
+  getDateBucket,
+  getStatusMeta,
+} from '../utils/formatters';
 import { OpticalLensGraphic } from './OpticalLensGraphic';
 
 interface HistoryViewProps {
@@ -19,14 +24,10 @@ export function HistoryView({
   const [dateFilter, setDateFilter] = useState<'all' | 'today' | 'week' | 'month'>('all');
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  const stats = useMemo(() => {
-    return {
-      total: verifications.length,
-      verified: verifications.filter((v) => v.status === 'verified').length,
-      fake: verifications.filter((v) => v.status === 'fake').length,
-      unverified: verifications.filter((v) => v.status === 'unverified').length,
-    };
-  }, [verifications]);
+  const stats = useMemo(
+    () => countVerificationStatuses(verifications),
+    [verifications]
+  );
 
   const filtered = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();

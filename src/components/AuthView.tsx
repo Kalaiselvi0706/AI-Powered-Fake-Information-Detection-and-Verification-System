@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { BrandLogoMark, OpticalLensGraphic } from './OpticalLensGraphic';
+import { BrandLogoMark } from './OpticalLensGraphic';
+import { VerificationShieldGraphic } from './AIVisuals';
 
 interface AuthViewProps {
   initialMode?: 'login' | 'register';
@@ -155,7 +156,7 @@ export function AuthView({
         className="pointer-events-none absolute -bottom-28 left-1/3 w-[540px] h-[540px] rounded-full holo-ribbon-1"
       />
 
-      {/* LEFT SECTION (55% width): 3D Holographic Glass Lens & Overlapping Rings */}
+      {/* LEFT SECTION (55% width): AI verification shield */}
       <section
         aria-label="TruthLens Optical Stage"
         className="relative z-10 hidden lg:flex flex-col justify-between p-gutter-xl xl:p-section"
@@ -191,7 +192,7 @@ export function AuthView({
           />
 
           <div className="relative z-10 w-[460px] h-[460px] xl:w-[540px] xl:h-[540px] flex items-center justify-center">
-            <OpticalLensGraphic className="w-full h-full object-contain lens-blend drop-shadow-2xl" />
+            <VerificationShieldGraphic className="w-full h-full object-contain drop-shadow-2xl ai-visual-enter" />
           </div>
         </div>
       </section>
@@ -218,7 +219,7 @@ export function AuthView({
               aria-hidden="true"
               className="pointer-events-none absolute w-40 h-40 rounded-full glass-ring opacity-75"
             />
-            <OpticalLensGraphic className="relative z-10 w-44 h-44 object-contain lens-blend" />
+            <VerificationShieldGraphic className="relative z-10 w-44 h-44 object-contain ai-visual-enter" />
           </div>
         </div>
 
@@ -229,7 +230,7 @@ export function AuthView({
             className="pointer-events-none absolute -inset-3 rounded-xl glass-backplate"
           />
 
-          <div className="relative w-full rounded-xl glass-panel p-gutter-lg sm:p-gutter-xl lg:p-section overflow-hidden">
+          <div className="relative w-full rounded-xl glass-panel p-gutter-lg sm:p-gutter-xl lg:p-section overflow-hidden auth-panel-enter">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 iridescent-sheen opacity-75"

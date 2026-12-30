@@ -4,7 +4,7 @@ function normalizeBaseUrl(value: string | undefined, fallback: string): string {
 
 const localExpressApiUrl = 'http://127.0.0.1:3000';
 const productionExpressApiUrl = 'https://truthlens-express.onrender.com';
-const localFlaskApiUrl = 'http://127.0.0.1:5000';
+const localFlaskApiUrl = 'http://127.0.0.1:5001';
 const productionFlaskApiUrl =
   'https://ai-powered-fake-information-detection.onrender.com';
 

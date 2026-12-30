@@ -1,7 +1,12 @@
 import { useState, useRef } from 'react';
 import type { FormEvent, ChangeEvent } from 'react';
 import type { AnalysisLanguage, AppScreen, VerificationRecord } from '../types';
-import { formatShortDate, getStatusMeta } from '../utils/formatters';
+import {
+  countVerificationStatuses,
+  formatShortDate,
+  getStatusMeta,
+} from '../utils/formatters';
+import { DigitalGlobeGraphic } from './AIVisuals';
 
 interface DashboardViewProps {
   verifications: VerificationRecord[];
@@ -31,17 +36,7 @@ export function DashboardView({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  // Cumulative baseline (1,279 prior checks + current 5 seeded = 1,284) so statistics match Stitch design and increment live
-  const verifiedCount = verifications.filter((v) => v.status === 'verified').length;
-  const fakeCount = verifications.filter((v) => v.status === 'fake').length;
-  const unverifiedCount = verifications.filter((v) => v.status === 'unverified').length;
-
-  const stats = {
-    total: 1279 + verifications.length,
-    verified: 840 + verifiedCount,
-    fake: 266 + fakeCount,
-    unverified: 173 + unverifiedCount,
-  };
+  const stats = countVerificationStatuses(verifications);
 
   const recentFour = verifications.slice(0, 4);
 
@@ -111,16 +106,22 @@ export function DashboardView({
       className="relative z-10 flex-1 w-full max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-gutter-xl lg:py-section flex flex-col gap-gutter-xl"
     >
       {/* WELCOME SECTION */}
-      <section aria-labelledby="welcome-heading" className="flex flex-col gap-gutter-xs">
-        <h1
-          id="welcome-heading"
-          className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance"
-        >
-          Welcome to TruthLens
-        </h1>
-        <p className="font-body text-body-md lg:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
-          Discover the truth behind the information you see.
-        </p>
+      <section aria-labelledby="welcome-heading" className="relative flex items-center justify-between gap-gutter-xl overflow-hidden rounded-xl px-gutter-md sm:px-gutter-lg py-gutter-sm">
+        <div className="flex flex-col gap-gutter-xs relative z-10">
+          <h1
+            id="welcome-heading"
+            className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+          >
+            Welcome to TruthLens
+          </h1>
+          <p className="font-body text-body-md lg:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+            Discover the truth behind the information you see.
+          </p>
+        </div>
+        <div className="hidden sm:flex relative z-10 items-center justify-center w-44 h-44 lg:w-52 lg:h-52 shrink-0">
+          <div aria-hidden="true" className="absolute inset-5 rounded-full bg-icy-blue/20 dark:bg-blue-500/10 blur-2xl"/>
+          <DigitalGlobeGraphic className="w-full h-full float-slow"/>
+        </div>
       </section>
 
       {/* MAIN VERIFICATION SECTION */}
