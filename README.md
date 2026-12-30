@@ -6,7 +6,7 @@
 
 **TruthLens** is an intelligent AI-powered platform designed to detect misleading information, analyze claims, and help users make informed decisions through AI-driven verification.
 
-[🚀 Live Demo](https://ai-powered-fake-information-detecti.vercel.app) · [💻 GitHub Repository](https://github.com/Kalaiselvi0706/AI-Powered-Fake-Information-Detection-and-Verification-System)
+[🚀 Live Demo](https://ai-powered-fake-information-detecti.vercel.app)
 
 \</p>
 
