@@ -274,7 +274,6 @@ function parseDataUrl(dataUrl: string): { mimeType: string; data: string } | nul
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '15mb' }));
 
   const configuredOrigins = [
     process.env.FRONTEND_URL,
@@ -284,6 +283,10 @@ async function startServer() {
     .flatMap((value) => value.split(','))
     .map((value) => value.trim().replace(/\/+$/, ''))
     .filter(Boolean);
+  const allowedOrigins = new Set([
+    'https://ai-powered-fake-information-detecti.vercel.app',
+    ...configuredOrigins,
+  ]);
   const localOriginPattern = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
   app.use(
@@ -291,7 +294,7 @@ async function startServer() {
       origin(origin, callback) {
         if (
           !origin ||
-          configuredOrigins.includes(origin) ||
+          allowedOrigins.has(origin) ||
           (process.env.NODE_ENV !== 'production' && localOriginPattern.test(origin))
         ) {
           callback(null, true);
@@ -303,6 +306,7 @@ async function startServer() {
       optionsSuccessStatus: 204,
     })
   );
+  app.use(express.json({ limit: '15mb' }));
 
   if (process.env.NODE_ENV !== 'production') {
     const pythonCandidates = [
