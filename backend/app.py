@@ -2,6 +2,8 @@
 import base64
 import binascii
 import os
+import time
+import random
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,6 +22,31 @@ load_dotenv(dotenv_path=Path(__file__).resolve().with_name(".env"))
 app = Flask(__name__)
 CORS(app)
 GEMINI_MODEL = "gemini-3.5-flash-lite"
+def generate_with_retry(client, parts, system_prompt):
+    for attempt in range(3):
+        try:
+            return client.models.generate_content(
+                model=GEMINI_MODEL,
+                contents=parts,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_prompt,
+                    response_mime_type="application/json",
+                ),
+            )
+        except Exception as error:
+            error_message = str(error).lower()
+
+            temporary_error = (
+                "503" in error_message
+                or "unavailable" in error_message
+                or "429" in error_message
+                or "resource_exhausted" in error_message
+            )
+
+            if not temporary_error or attempt == 2:
+                raise
+
+            time.sleep((2 ** attempt) + random.uniform(0, 1))
 
 DEMO_SAMPLES = {
     "water boils at 100 degrees celsius at standard atmospheric pressure": {
@@ -412,13 +439,10 @@ Keep JSON keys and status enum in English."""
 
     try:
         client = genai.Client(api_key=api_key)
-        response = client.models.generate_content(
-            model=GEMINI_MODEL,
-            contents=parts,
-            config=types.GenerateContentConfig(
-                system_instruction=system_prompt,
-                response_mime_type="application/json",
-            ),
+        response = generate_with_retry(
+            client,
+            parts,
+            system_prompt
         )
         raw_text = getattr(response, "text", "") or ""
         parsed = parse_json_response(raw_text)
