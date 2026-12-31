@@ -109,8 +109,8 @@ To create a smarter digital environment where people can question information, v
 
 ---
 
-\<p align="center">
+
 
 **TruthLens – See Beyond the Information. Verify Before You Believe.**
 
-\</p>
+
