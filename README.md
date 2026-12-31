@@ -1,6 +1,6 @@
 # 🔍 TruthLens – AI-Powered Fake Information Detection & Verification System
 
-\<p align="center">
+
 
 ### 🛡️ Don't Just Read Information. Verify It.
 
@@ -8,7 +8,6 @@
 
 [🚀 Live Demo](https://ai-powered-fake-information-detecti.vercel.app)
 
-\</p>
 
 ---
 
